@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-31T16:26:11.045679+00:00",
+ "collected_at": "2026-12-31T16:44:12.530607+00:00",
  "deals": [
   {
    "id": "nintendo_global_70010000000244",
@@ -2232,7 +2232,7 @@
    "id": "steam_kr_668580",
    "platform": "steam",
    "region": "kr",
-   "title": "Atomic Heart",
+   "title": "아토믹 하트",
    "discount_pct": 80,
    "sale_price": 13960.0,
    "regular_price": 69800.0,
@@ -2243,7 +2243,7 @@
    "store_url": "https://store.steampowered.com/app/668580/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩69,800 · AAA 인증"
+   "aaa_reason": "정가 ₩69,800 · 풀프라이스 타이틀"
   },
   {
    "id": "steam_kr_801800",
