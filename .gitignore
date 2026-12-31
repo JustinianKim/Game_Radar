@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+deals.db
+.env
+.venv/
+venv/
