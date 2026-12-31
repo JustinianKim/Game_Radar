@@ -4,3 +4,4 @@ deals.db
 .env
 .venv/
 venv/
+_site/

@@ -79,57 +79,10 @@ def replace_deals(deals: list[dict[str, Any]]) -> None:
         conn.commit()
 
 
-def query_deals(
-    regions: list[str] | None = None,
-    platforms: list[str] | None = None,
-    min_discount: int = 90,
-    search: str = "",
-) -> tuple[list[dict[str, Any]], str | None]:
+def load_all_deals() -> list[dict[str, Any]]:
     init_db()
-    clauses = ["discount_pct >= ?", "is_aaa = 1"]
-    params: list[Any] = [min_discount]
-
-    if regions:
-        placeholders = ",".join("?" for _ in regions)
-        clauses.append(f"region IN ({placeholders})")
-        params.extend(regions)
-    else:
-        return [], get_last_updated()
-
-    if platforms:
-        placeholders = ",".join("?" for _ in platforms)
-        clauses.append(f"platform IN ({placeholders})")
-        params.extend(platforms)
-    else:
-        return [], get_last_updated()
-
-    if search.strip():
-        clauses.append("LOWER(title) LIKE ?")
-        params.append(f"%{search.strip().lower()}%")
-
-    sql = (
-        "SELECT * FROM deals WHERE "
-        + " AND ".join(clauses)
-        + " ORDER BY discount_pct DESC, CASE WHEN region = 'kr' THEN 0 ELSE 1 END, regular_price DESC, title ASC"
-    )
     with get_conn() as conn:
-        rows = [dict(r) for r in conn.execute(sql, params).fetchall()]
-
-    # Deduplicate same game across KR and Global (prefer KR which comes first)
-    seen_keys: set[tuple[str, str]] = set()
-    deduped: list[dict[str, Any]] = []
-    for row in rows:
-        if row["platform"] == "steam":
-            dedup_id = row["id"].split("_")[-1]
-        else:
-            dedup_id = row["title"].lower().strip()
-        key = (row["platform"], dedup_id)
-        if key in seen_keys:
-            continue
-        seen_keys.add(key)
-        deduped.append(row)
-
-    return deduped, get_last_updated()
+        return [dict(r) for r in conn.execute("SELECT * FROM deals").fetchall()]
 
 
 def get_last_updated() -> str | None:

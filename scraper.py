@@ -463,6 +463,13 @@ def fetch_nintendo_deals(session: requests.Session) -> list[dict[str, Any]]:
     return list(deals.values())
 
 
+def build_payload(deals: list[dict[str, Any]], last_updated: str | None, static: bool) -> dict[str, Any]:
+    """AAA 딜(80%+)만 추려 웹 화면용 JSON 페이로드를 만듭니다. (필터/중복 제거는 브라우저에서 처리)"""
+    rows = [d for d in deals if d.get("is_aaa") and d.get("discount_pct", 0) >= 80]
+    rows.sort(key=lambda d: (-d["discount_pct"], 0 if d["region"] == "kr" else 1, -d["regular_price"], d["title"]))
+    return {"deals": rows, "last_updated": last_updated, "static": static}
+
+
 def collect_all_deals() -> list[dict[str, Any]]:
     session = requests.Session()
     session.headers.update(HEADERS)
