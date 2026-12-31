@@ -6,3 +6,4 @@ deals.db
 venv/
 _site/
 samples/
+data/local_update.log
