@@ -293,100 +293,90 @@ def fetch_steam_deals(session: requests.Session) -> list[dict[str, Any]]:
     return list(deals.values())
 
 
-PSN_MAX_PAGES = 40
+# psdeals.net은 연속 요청에 '사람 확인(human-check)'을 띄움 -> 하루 1회, 한국 스토어만, 천천히 읽고
+# 확인 화면이 뜨면 즉시 중단 (우회/재시도하지 않음)
+PSN_ENABLED = True
+PSN_MAX_PAGES = 20
+PSN_DELAY_SEC = 3.0
 
-# psdeals.net이 연속 요청에 '사람 확인(human-check)'을 띄워서 일시 중지 (우회하지 않음)
-PSN_ENABLED = False
+_LANG_WORDS = ("한국어", "영어", "일본어", "중국어")
+_PS_EDITION_NOISE = (
+    r"\bPS[45]™?\s*용\s*", r"\s*PS4\s*&\s*PS5\b", r"\s*PS[45]\s*버전\b",
+    r"\s*\((?:PS[45]®?|PS4™?|PS5™?)\)", r"\s*-\s*PS[45]\b",
+)
+
+
+def _clean_ps_title(raw: str) -> str:
+    title = raw
+    # 끝에 붙는 언어 표시 "(중국어(간체자), 한국어, 영어...)" 제거 (괄호 중첩 포함)
+    while True:
+        m = re.search(r"\s*\((?:[^()]|\([^()]*\))*\)\s*$", title)
+        if not m or not any(w in m.group(0) for w in _LANG_WORDS):
+            break
+        title = title[: m.start()].rstrip()
+    for pat in _PS_EDITION_NOISE:
+        title = re.sub(pat, " ", title)
+    return re.sub(r"\s+", " ", title).strip()
 
 
 def fetch_psn_deals(session: requests.Session) -> list[dict[str, Any]]:
     if not PSN_ENABLED:
         return []
-    deals: dict[str, dict[str, Any]] = {}
-    configs = [
-        ("kr", "kr-store", "KRW"),
-        ("global", "us-store", "USD"),
-    ]
-    for region, store_slug, currency in configs:
-        for page in range(1, PSN_MAX_PAGES + 1):
-            if page > 1:
-                time.sleep(0.5)  # 사이트 부담 줄이기
-            try:
-                r = session.get(
-                    f"https://psdeals.net/{store_slug}/discounts",
-                    params={"platforms": "ps5,ps4", "sort": "discount", "page": page},
-                    timeout=12,
-                )
-                if r.status_code != 200:
-                    break
-                cards = r.text.split('class="game-collection-item-link"')[1:]
-                if not cards:
-                    break
-                # psdeals는 'PS Plus 추가 할인 포함' 할인율로 정렬함 -> 그 기준으로 멈출 시점 판단
-                page_best = 0
-                for card in cards:
-                    best_m = re.findall(r'class="game-collection-item-discount(?:-bonus)?"[^>]*>-(\d+)%<', card)
-                    page_best = max([page_best, *map(int, best_m)])
-                    href_m = re.search(r'href="([^"]+)"', card)
-                    title_m = re.search(
-                        r'class="game-collection-item-details-title"[^>]*>(.*?)</span>',
-                        card,
-                        re.S,
-                    )
-                    # Standard discount (non-PS+ bonus first, fallback to bonus if needed)
-                    disc_m = re.search(
-                        r'class="game-collection-item-discount"[^>]*>-(\d+)%<',
-                        card,
-                    )
-                    if not disc_m:
-                        continue
-                    discount_pct = int(disc_m.group(1))
-                    if discount_pct < 80:
-                        continue
-                    if not (href_m and title_m):
-                        continue
-
-                    raw_title = _clean_text(title_m.group(1))
-                    # Strip long language suffix like "(중국어(간체자), 한국어, ...)"
-                    title = re.sub(r"\s*\([^)]*한국어[^)]*\)\s*$", "", raw_title).strip()
-                    img_m = re.search(r'<img[^>]+src="(https://image\.api\.playstation\.com/[^"]+)"', card)
-                    sale_m = re.search(r'class="game-collection-item-price-discount"[^>]*>([^<]+)<', card)
-                    orig_m = re.search(r'class="game-collection-item-price strikethrough"[^>]*>([^<]+)<', card)
-                    if not (sale_m and orig_m):
-                        continue
-
-                    sale_fmt = _clean_text(sale_m.group(1))
-                    orig_fmt = _clean_text(orig_m.group(1))
-                    sale_val = _parse_number(sale_fmt)
-                    orig_val = _parse_number(orig_fmt)
-                    href = href_m.group(1)
-                    game_id_m = re.search(r"/game/(\d+)/", href)
-                    gid = game_id_m.group(1) if game_id_m else str(abs(hash(href)))
-
-                    is_aaa, reason = _evaluate_aaa(title, orig_val, currency)
-                    key = f"psn_{region}_{gid}"
-                    deals[key] = {
-                        "id": key,
-                        "platform": "playstation",
-                        "region": region,
-                        "title": title,
-                        "discount_pct": discount_pct,
-                        "sale_price": sale_val,
-                        "regular_price": orig_val,
-                        "currency": currency,
-                        "sale_price_fmt": sale_fmt,
-                        "regular_price_fmt": orig_fmt,
-                        "image_url": img_m.group(1) if img_m else "",
-                        "store_url": f"https://psdeals.net{href}",
-                        "publisher": "",
-                        "is_aaa": 1 if is_aaa else 0,
-                        "aaa_reason": reason,
-                    }
-                if page_best < 80:
-                    break
-            except Exception as e:
-                _diag_error(e)
-                break
+    deals: dict[str, dict[str, Any]] = {}  # key: 정리된 제목 (PS4/PS5판 하나로)
+    region, store_slug, currency = "kr", "kr-store", "KRW"
+    for page in range(1, PSN_MAX_PAGES + 1):
+        if page > 1:
+            time.sleep(PSN_DELAY_SEC)
+        try:
+            r = session.get(
+                f"https://psdeals.net/{store_slug}/discounts",
+                params={"platforms": "ps5,ps4", "sort": "discount", "page": page},
+                timeout=15,
+            )
+        except Exception as e:
+            _diag_error(e)
+            break
+        if r.status_code != 200 or "human-check" in r.url or "Just a moment" in r.text[:3000]:
+            print(f"[psn] {page}페이지에서 차단/확인 화면 감지 (status={r.status_code}) -> 오늘 수집 중단", flush=True)
+            break
+        cards = r.text.split('class="game-collection-item-link"')[1:]
+        if not cards:
+            break
+        # psdeals는 'PS Plus 추가 할인 포함' 할인율로 정렬 -> 그 기준으로 멈출 시점 판단
+        page_best = 0
+        for card in cards:
+            best_m = re.findall(r'class="game-collection-item-discount(?:-bonus)?"[^>]*>-(\d+)%<', card)
+            page_best = max([page_best, *map(int, best_m)])
+            disc_m = re.search(r'class="game-collection-item-discount"[^>]*>-(\d+)%<', card)
+            href_m = re.search(r'href="([^"]+)"', card)
+            title_m = re.search(r'class="game-collection-item-details-title"[^>]*>(.*?)</span>', card, re.S)
+            sale_m = re.search(r'class="game-collection-item-price-discount"[^>]*>([^<]+)<', card)
+            orig_m = re.search(r'class="game-collection-item-price strikethrough"[^>]*>([^<]+)<', card)
+            if not (disc_m and href_m and title_m and sale_m and orig_m):
+                continue
+            discount_pct = int(disc_m.group(1))
+            if discount_pct < 80:
+                continue
+            title = _clean_ps_title(_clean_text(title_m.group(1)))
+            sale_fmt, orig_fmt = _clean_text(sale_m.group(1)), _clean_text(orig_m.group(1))
+            sale_val, orig_val = _parse_number(sale_fmt), _parse_number(orig_fmt)
+            norm = title.lower()
+            if norm in deals and deals[norm]["sale_price"] <= sale_val:
+                continue
+            href = href_m.group(1)
+            gid_m = re.search(r"/game/(\d+)/", href)
+            img_m = re.search(r'<img[^>]+src="(https://image\.api\.playstation\.com/[^"]+)"', card)
+            is_aaa, reason = _evaluate_aaa(title, orig_val, currency)
+            deals[norm] = {
+                "id": f"psn_{region}_{gid_m.group(1) if gid_m else abs(hash(href))}",
+                "platform": "playstation", "region": region, "title": title,
+                "discount_pct": discount_pct, "sale_price": sale_val, "regular_price": orig_val,
+                "currency": currency, "sale_price_fmt": sale_fmt, "regular_price_fmt": orig_fmt,
+                "image_url": img_m.group(1) if img_m else "", "store_url": f"https://psdeals.net{href}",
+                "publisher": "", "is_aaa": 1 if is_aaa else 0, "aaa_reason": reason,
+            }
+        if page_best < 80:
+            break
     return list(deals.values())
 
 

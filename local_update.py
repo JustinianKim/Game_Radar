@@ -1,8 +1,7 @@
-"""이 PC에서 6시간마다 실행(Windows 작업 스케줄러):
-3사 할인 수집 -> 로컬 DB 갱신 -> data/snapshot.json 을 GitHub에 올림 -> 공개 사이트 자동 재배포
-
-GitHub 서버에서는 플스(psdeals.net)와 닌텐도 한국이 봇 차단에 걸리므로,
-이 PC에서 모은 데이터를 공개 사이트가 대신 사용합니다.
+﻿"""??PC?먯꽌 6?쒓컙留덈떎 ?ㅽ뻾(Windows ?묒뾽 ?ㅼ?以꾨윭):
+3???좎씤 ?섏쭛 -> 濡쒖뺄 DB 媛깆떊 -> data/snapshot.json ??GitHub???щ┝ -> 怨듦컻 ?ъ씠???먮룞 ?щ같??
+GitHub ?쒕쾭?먯꽌???뚯뒪(psdeals.net)? ?뚰뀗???쒓뎅??遊?李⑤떒??嫄몃━誘濡?
+??PC?먯꽌 紐⑥? ?곗씠?곕? 怨듦컻 ?ъ씠?멸? ????ъ슜?⑸땲??
 """
 import json
 import subprocess
@@ -14,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SNAP = ROOT / "data" / "snapshot.json"
 LOG = ROOT / "data" / "local_update.log"
-NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0  # 작업 스케줄러 실행 시 콘솔 창 안 띄움
+NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0  # ?묒뾽 ?ㅼ?以꾨윭 ?ㅽ뻾 ??肄섏넄 李????꾩?
 
 
 def log(msg: str) -> None:
@@ -31,7 +30,7 @@ def git(*args: str) -> subprocess.CompletedProcess:
         encoding="utf-8", errors="replace", creationflags=NO_WINDOW,
     )
     if r.returncode != 0:
-        raise RuntimeError(f"git {' '.join(args)} 실패: {(r.stderr or r.stdout).strip()}")
+        raise RuntimeError(f"git {' '.join(args)} ?ㅽ뙣: {(r.stderr or r.stdout).strip()}")
     return r
 
 
@@ -42,8 +41,7 @@ def main() -> None:
 
     deals = collect_all_deals()
     init_db()
-    replace_deals(deals)  # PC 로컬 서버(127.0.0.1:5050)도 최신 상태로
-
+    replace_deals(deals)  # PC 濡쒖뺄 ?쒕쾭(127.0.0.1:5050)??理쒖떊 ?곹깭濡?
     aaa = sorted((d for d in deals if d["is_aaa"] and d["discount_pct"] >= 80), key=lambda d: d["id"])
     groups: dict[str, int] = {}
     for d in aaa:
@@ -55,18 +53,18 @@ def main() -> None:
         json.dumps({"collected_at": datetime.now(timezone.utc).isoformat(), "deals": aaa}, ensure_ascii=False, indent=1),
         encoding="utf-8",
     )
-    log(f"수집 완료: 전체 {len(deals)}건, AAA 80%+ {len(aaa)}건 {groups}")
+    log(f"?섏쭛 ?꾨즺: ?꾩껜 {len(deals)}嫄? AAA 80%+ {len(aaa)}嫄?{groups}")
 
     git("pull", "--rebase", "--autostash", "-q")
     git("add", "data/snapshot.json")
     git("commit", "-q", "-m", "Update PC-collected deals snapshot", "--", "data/snapshot.json")
     git("push", "-q")
-    log("GitHub 업로드 완료")
+    log("GitHub ?낅줈???꾨즺")
 
 
 if __name__ == "__main__":
     try:
         main()
     except Exception:
-        log("오류: " + traceback.format_exc().strip().replace("\n", " | "))
+        log("?ㅻ쪟: " + traceback.format_exc().strip().replace("\n", " | "))
         sys.exit(1)
