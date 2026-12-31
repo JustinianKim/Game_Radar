@@ -118,6 +118,7 @@ def _evaluate_aaa(
 
 def fetch_steam_deals(session: requests.Session) -> list[dict[str, Any]]:
     deals: dict[str, dict[str, Any]] = {}
+    ratings: dict[str, tuple[int, int]] = {}  # appid -> (긍정 %, 평가 수)
 
     # 1) CheapShark AAA Steam deals (US)
     aaa_appids: set[str] = set()
@@ -143,6 +144,8 @@ def fetch_steam_deals(session: requests.Session) -> list[dict[str, Any]]:
                 normal = float(item.get("normalPrice", 0))
                 sale = float(item.get("salePrice", 0))
                 title = item.get("title", "")
+                if item.get("steamRatingPercent") and item.get("steamRatingCount"):
+                    ratings[appid] = (int(item["steamRatingPercent"]), int(item["steamRatingCount"]))
                 is_aaa, reason = _evaluate_aaa(title, normal, "USD", cheapshark_aaa=True)
                 deals[f"steam_global_{appid}"] = {
                     "id": f"steam_global_{appid}",
@@ -219,6 +222,20 @@ def fetch_steam_deals(session: requests.Session) -> list[dict[str, Any]]:
                         currency,
                         cheapshark_aaa=(appid in aaa_appids),
                     )
+                    # 스팀 검색 결과에 들어 있는 사용자 평가 툴팁에서 평점 추출
+                    rev_m = re.search(r'search_review_summary[^"]*"\s+data-tooltip-html="([^"]+)"', body)
+                    if rev_m:
+                        tip = html_lib.unescape(rev_m.group(1))
+                        m_ko = re.search(r"([\d,]+)개 중 (\d+)%", tip)
+                        m_en = re.search(r"(\d+)% of the ([\d,]+) user reviews", tip)
+                        if m_ko:
+                            got = (int(m_ko.group(2)), int(m_ko.group(1).replace(",", "")))
+                        elif m_en:
+                            got = (int(m_en.group(1)), int(m_en.group(2).replace(",", "")))
+                        else:
+                            got = None
+                        if got and got[1] > ratings.get(appid, (0, 0))[1]:
+                            ratings[appid] = got  # 평가 수가 더 많은 쪽 사용
                     key = f"steam_{region}_{appid}"
                     deals[key] = {
                         "id": key,
@@ -290,6 +307,10 @@ def fetch_steam_deals(session: requests.Session) -> list[dict[str, Any]]:
             _diag_error(e)
             pass
 
+    for d in deals.values():
+        got = ratings.get(d["id"].split("_")[-1])
+        if got:
+            d["rating"], d["rating_count"], d["rating_source"] = got[0], got[1], "스팀 유저 평가"
     return list(deals.values())
 
 
@@ -484,32 +505,6 @@ def fetch_nintendo_deals(session: requests.Session) -> list[dict[str, Any]]:
     return list(deals.values())
 
 
-def attach_steam_ratings(session: requests.Session, deals: list[dict[str, Any]]) -> None:
-    """스팀 AAA 딜에 사용자 평가(전체 언어 기준 긍정 비율 %)를 붙임"""
-    appids = sorted({d["id"].split("_")[-1] for d in deals
-                     if d["platform"] == "steam" and d["is_aaa"] and d["discount_pct"] >= 80})
-    ratings: dict[str, tuple[int, int]] = {}
-    for appid in appids:
-        try:
-            r = session.get(
-                f"https://store.steampowered.com/appreviews/{appid}",
-                params={"json": 1, "language": "all", "purchase_type": "all", "num_per_page": 0},
-                timeout=12,
-            )
-            qs = r.json().get("query_summary", {}) if r.status_code == 200 else {}
-            total = int(qs.get("total_reviews") or 0)
-            if total > 0:
-                ratings[appid] = (round(int(qs.get("total_positive") or 0) * 100 / total), total)
-        except Exception as e:
-            _diag_error(e)
-        time.sleep(0.3)
-    for d in deals:
-        if d["platform"] == "steam":
-            got = ratings.get(d["id"].split("_")[-1])
-            if got:
-                d["rating"], d["rating_count"], d["rating_source"] = got[0], got[1], "스팀 유저 평가"
-
-
 def build_payload(deals: list[dict[str, Any]], last_updated: str | None, static: bool) -> dict[str, Any]:
     """AAA 딜(80%+)만 추려 웹 화면용 JSON 페이로드를 만듭니다. (필터/중복 제거는 브라우저에서 처리)"""
     rows = [d for d in deals if d.get("is_aaa") and d.get("discount_pct", 0) >= 80]
@@ -529,5 +524,4 @@ def collect_all_deals() -> list[dict[str, Any]]:
             by_region = {r: sum(1 for d in got if d["region"] == r) for r in ("kr", "global")}
             print(f"[diag] SUMMARY {name}: {by_region}", flush=True)
         all_deals.extend(got)
-    attach_steam_ratings(session, all_deals)
     return all_deals
