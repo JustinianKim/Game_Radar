@@ -198,7 +198,7 @@
     const state = {
       region: "kr",          // "kr" = 한국 전용, "all" = 해외 포함
       minDiscount: 90,
-      platform: localStorage.getItem("platform") || "",  // 셋 중 하나만 선택
+      platform: new URLSearchParams(location.search).get("p") || localStorage.getItem("platform") || "",  // 셋 중 하나만 선택 (?p=steam 처럼 링크로도 지정)
     };
     const P = { playstation: "플스", nintendo: "닌텐도", steam: "스팀" };
     const R = { kr: "한국", global: "해외" };
@@ -219,8 +219,12 @@
     bindSeg("discSeg", v => { state.minDiscount = Number(v); });
 
     function setPlatform(v) {
+      if (!["playstation", "nintendo", "steam"].includes(v)) v = "playstation";
       state.platform = v;
       localStorage.setItem("platform", v);
+      const url = new URL(location.href);
+      url.searchParams.set("p", v);
+      history.replaceState(null, "", url);  // 친구에게 특정 플랫폼 화면 그대로 공유 가능
       document.querySelectorAll("#platBtns button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
     }
     bindSeg("platBtns", v => setPlatform(v));
