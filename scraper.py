@@ -86,8 +86,7 @@ def _evaluate_aaa(
     if any(kw in lower_title for kw in NON_GAME_KEYWORDS):
         return False, ""
 
-    pub_lower = publisher.lower()
-    matched_pub = any(p in pub_lower for p in AAA_PUBLISHERS)
+    matched_pub = bool(publisher) and _is_major_publisher(publisher)
 
     if currency == "KRW":
         min_base = 35000
@@ -391,84 +390,82 @@ def fetch_psn_deals(session: requests.Session) -> list[dict[str, Any]]:
     return list(deals.values())
 
 
+NINTENDO_KR_SALE = "https://store.nintendo.co.kr/digital/sale"
+
+
+def _is_major_publisher(name: str) -> bool:
+    n = name.lower().strip()
+    if n in ("ea", "2k", "level5"):
+        return True
+    return any(p.strip() in n for p in AAA_PUBLISHERS if len(p.strip()) > 2)
+
+
+def _parse_nintendo_kr_items(page_html: str, publisher: str) -> list[dict[str, Any]]:
+    out = []
+    for block in page_html.split('class="product-item-info"')[1:]:
+        link_m = re.search(r'class="product-item-link"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', block, re.S)
+        final_m = re.search(r'data-price-amount="(\d+(?:\.\d+)?)"[^>]*data-price-type="finalPrice"', block)
+        old_m = re.search(r'data-price-amount="(\d+(?:\.\d+)?)"[^>]*data-price-type="oldPrice"', block)
+        if not (link_m and final_m and old_m):
+            continue
+        sale_val, orig_val = float(final_m.group(1)), float(old_m.group(1))
+        if orig_val <= 0:
+            continue
+        discount_pct = round((1.0 - sale_val / orig_val) * 100)
+        if discount_pct < 80:
+            continue
+        url = link_m.group(1).strip()
+        title = _clean_text(link_m.group(2))
+        img_m = re.search(r'class="product-image-photo"[^>]*src="([^"]+)"', block)
+        is_aaa, reason = _evaluate_aaa(title, orig_val, "KRW", publisher=publisher)
+        key = f"nintendo_kr_{url.rstrip('/').split('/')[-1]}"
+        out.append({
+            "id": key, "platform": "nintendo", "region": "kr", "title": title,
+            "discount_pct": discount_pct, "sale_price": sale_val, "regular_price": orig_val,
+            "currency": "KRW", "sale_price_fmt": f"₩{int(sale_val):,}", "regular_price_fmt": f"₩{int(orig_val):,}",
+            "image_url": img_m.group(1) if img_m else "", "store_url": url, "publisher": publisher,
+            "is_aaa": 1 if is_aaa else 0, "aaa_reason": reason,
+        })
+    return out
+
+
 def fetch_nintendo_deals(session: requests.Session) -> list[dict[str, Any]]:
     deals: dict[str, dict[str, Any]] = {}
 
-    # 1) Nintendo Korea (store.nintendo.co.kr/games/sale)
-    for page in range(1, 6):
-        try:
-            r = session.get(
-                "https://store.nintendo.co.kr/games/sale",
-                params={"p": page},
-                timeout=12,
-            )
-            if r.status_code != 200:
-                break
-            blocks = r.text.split('class="product-item-info"')[1:]
-            if not blocks:
-                break
-            for block in blocks:
-                link_m = re.search(
-                    r'class="product-item-link"[^>]*href="([^"]+)"[^>]*>(.*?)</a>',
-                    block,
-                    re.S,
-                )
-                final_m = re.search(r'data-price-amount="(\d+(?:\.\d+)?)"[^>]*data-price-type="finalPrice"', block)
-                old_m = re.search(r'data-price-amount="(\d+(?:\.\d+)?)"[^>]*data-price-type="oldPrice"', block)
-                if not (link_m and final_m and old_m):
-                    continue
-                sale_val = float(final_m.group(1))
-                orig_val = float(old_m.group(1))
-                if orig_val <= 0:
-                    continue
-                discount_pct = round((1.0 - sale_val / orig_val) * 100)
-                if discount_pct < 80:
-                    continue
-                url = link_m.group(1).strip()
-                title = _clean_text(link_m.group(2))
-                img_m = re.search(r'class="product-image-photo"[^>]*src="([^"]+)"', block)
-                gid = url.rstrip("/").split("/")[-1]
-                is_aaa, reason = _evaluate_aaa(title, orig_val, "KRW")
-                key = f"nintendo_kr_{gid}"
-                deals[key] = {
-                    "id": key,
-                    "platform": "nintendo",
-                    "region": "kr",
-                    "title": title,
-                    "discount_pct": discount_pct,
-                    "sale_price": sale_val,
-                    "regular_price": orig_val,
-                    "currency": "KRW",
-                    "sale_price_fmt": f"₩{int(sale_val):,}",
-                    "regular_price_fmt": f"₩{int(orig_val):,}",
-                    "image_url": img_m.group(1) if img_m else "",
-                    "store_url": url,
-                    "publisher": "",
-                    "is_aaa": 1 if is_aaa else 0,
-                    "aaa_reason": reason,
-                }
-            if f"?p={page + 1}" not in r.text and f"p={page + 1}" not in r.text:
-                break
-        except Exception as e:
-            _diag_error(e)
-            break
+    # 1) 닌텐도 한국: 세일 상품이 3천 개가 넘어서, '메이커' 필터로 주요 퍼블리셔 할인만 읽음
+    try:
+        r = session.get(NINTENDO_KR_SALE, timeout=15)
+        pubs = re.findall(
+            r'data-label="([^"]+)">\s*<a[^>]*href="[^"]*publisher=(\d+)"[^>]*>.*?class="count">(\d+)',
+            r.text, re.S,
+        )
+        majors = [(html_lib.unescape(n), pid, int(c)) for n, pid, c in pubs if _is_major_publisher(html_lib.unescape(n))]
+        for name, pid, count in majors:
+            for page in range(1, min(-(-count // 24), 10) + 1):
+                time.sleep(1.0)  # 사이트 부담 줄이기
+                rp = session.get(NINTENDO_KR_SALE, params={"publisher": pid, "p": page}, timeout=15)
+                if rp.status_code != 200:
+                    break
+                for d in _parse_nintendo_kr_items(rp.text, name):
+                    deals[d["id"]] = d
+    except Exception as e:
+        _diag_error(e)
 
-    # 2) Nintendo Overseas (Nintendo Europe official Solr API, EUR)
+    # 2) 닌텐도 해외: 닌텐도 유럽 공식 검색 (EUR), 정가 29.99유로 이상만
     try:
         r = session.get(
             "https://searching.nintendo-europe.com/en/select",
             params={
                 "q": "*",
-                "fq": "type:GAME AND price_has_discount_b:true AND price_discount_percentage_f:[80 TO 100]",
-                "rows": 250,
-                "sort": "price_discount_percentage_f desc, popularity desc",
+                "fq": "type:GAME AND price_has_discount_b:true AND price_discount_percentage_f:[80 TO 100]"
+                      " AND price_regular_f:[29.99 TO *]",
+                "rows": 500,
                 "wt": "json",
             },
-            timeout=12,
+            timeout=15,
         )
         if r.status_code == 200:
-            docs = r.json().get("response", {}).get("docs", [])
-            for doc in docs:
+            for doc in r.json().get("response", {}).get("docs", []):
                 title = doc.get("title", "").strip()
                 discount_pct = round(float(doc.get("price_discount_percentage_f", 0)))
                 orig_val = float(doc.get("price_regular_f") or 0)
@@ -479,31 +476,20 @@ def fetch_nintendo_deals(session: requests.Session) -> list[dict[str, Any]]:
                 is_aaa, reason = _evaluate_aaa(title, orig_val, "EUR", publisher=publisher)
                 nsuid = (doc.get("nsuid_txt") or [doc.get("fs_id", title)])[0]
                 rel_url = doc.get("url", "")
-                store_url = f"https://www.nintendo.com/en-gb{rel_url}" if rel_url.startswith("/") else "https://www.nintendo.com/en-gb/"
-                img_url = doc.get("image_url_sq_s") or doc.get("image_url_h2x1_s") or doc.get("image_url") or ""
+                store_url = f"https://www.nintendo.com{rel_url}" if rel_url.startswith("/") else "https://www.nintendo.com/en-gb/"
+                img_url = doc.get("image_url_h2x1_s") or doc.get("image_url_sq_s") or doc.get("image_url") or ""
                 if img_url.startswith("//"):
                     img_url = "https:" + img_url
                 key = f"nintendo_global_{nsuid}"
                 deals[key] = {
-                    "id": key,
-                    "platform": "nintendo",
-                    "region": "global",
-                    "title": title,
-                    "discount_pct": discount_pct,
-                    "sale_price": sale_val,
-                    "regular_price": orig_val,
-                    "currency": "EUR",
-                    "sale_price_fmt": f"€{sale_val:.2f}",
-                    "regular_price_fmt": f"€{orig_val:.2f}",
-                    "image_url": img_url,
-                    "store_url": store_url,
-                    "publisher": publisher,
-                    "is_aaa": 1 if is_aaa else 0,
-                    "aaa_reason": reason,
+                    "id": key, "platform": "nintendo", "region": "global", "title": title,
+                    "discount_pct": discount_pct, "sale_price": sale_val, "regular_price": orig_val,
+                    "currency": "EUR", "sale_price_fmt": f"€{sale_val:.2f}", "regular_price_fmt": f"€{orig_val:.2f}",
+                    "image_url": img_url, "store_url": store_url, "publisher": publisher,
+                    "is_aaa": 1 if is_aaa else 0, "aaa_reason": reason,
                 }
     except Exception as e:
         _diag_error(e)
-        pass
 
     return list(deals.values())
 
