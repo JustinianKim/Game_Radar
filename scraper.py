@@ -1,6 +1,7 @@
 import html as html_lib
 import os
 import re
+import time
 from urllib.parse import urlsplit
 from typing import Any
 import requests
@@ -293,14 +294,24 @@ def fetch_steam_deals(session: requests.Session) -> list[dict[str, Any]]:
     return list(deals.values())
 
 
+PSN_MAX_PAGES = 40
+
+# psdeals.net이 연속 요청에 '사람 확인(human-check)'을 띄워서 일시 중지 (우회하지 않음)
+PSN_ENABLED = False
+
+
 def fetch_psn_deals(session: requests.Session) -> list[dict[str, Any]]:
+    if not PSN_ENABLED:
+        return []
     deals: dict[str, dict[str, Any]] = {}
     configs = [
         ("kr", "kr-store", "KRW"),
         ("global", "us-store", "USD"),
     ]
     for region, store_slug, currency in configs:
-        for page in range(1, 7):
+        for page in range(1, PSN_MAX_PAGES + 1):
+            if page > 1:
+                time.sleep(0.5)  # 사이트 부담 줄이기
             try:
                 r = session.get(
                     f"https://psdeals.net/{store_slug}/discounts",
@@ -312,8 +323,11 @@ def fetch_psn_deals(session: requests.Session) -> list[dict[str, Any]]:
                 cards = r.text.split('class="game-collection-item-link"')[1:]
                 if not cards:
                     break
-                min_seen = 100
+                # psdeals는 'PS Plus 추가 할인 포함' 할인율로 정렬함 -> 그 기준으로 멈출 시점 판단
+                page_best = 0
                 for card in cards:
+                    best_m = re.findall(r'class="game-collection-item-discount(?:-bonus)?"[^>]*>-(\d+)%<', card)
+                    page_best = max([page_best, *map(int, best_m)])
                     href_m = re.search(r'href="([^"]+)"', card)
                     title_m = re.search(
                         r'class="game-collection-item-details-title"[^>]*>(.*?)</span>',
@@ -328,7 +342,6 @@ def fetch_psn_deals(session: requests.Session) -> list[dict[str, Any]]:
                     if not disc_m:
                         continue
                     discount_pct = int(disc_m.group(1))
-                    min_seen = min(min_seen, discount_pct)
                     if discount_pct < 80:
                         continue
                     if not (href_m and title_m):
@@ -370,7 +383,7 @@ def fetch_psn_deals(session: requests.Session) -> list[dict[str, Any]]:
                         "is_aaa": 1 if is_aaa else 0,
                         "aaa_reason": reason,
                     }
-                if min_seen < 80:
+                if page_best < 80:
                     break
             except Exception as e:
                 _diag_error(e)
