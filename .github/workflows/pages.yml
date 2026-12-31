@@ -29,6 +29,8 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python build_static.py
+        env:
+          GAME_RADAR_DIAG: "1"   # 사이트별 응답 상태를 로그에 기록
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

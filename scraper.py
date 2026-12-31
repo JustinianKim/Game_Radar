@@ -1,5 +1,7 @@
 import html as html_lib
+import os
 import re
+from urllib.parse import urlsplit
 from typing import Any
 import requests
 
@@ -32,6 +34,30 @@ NON_GAME_KEYWORDS = (
     "mahjong", "sudoku", "solitaire", "trivia", "quiz",
     "lite", "demo", "trial", "체험판", "무료판", "prologue", "episode 1",
 )
+
+DIAG = bool(os.environ.get("GAME_RADAR_DIAG"))
+_BLOCK_HINTS = ("cloudflare", "cf-chl", "captcha", "just a moment", "attention required", "access denied", "forbidden", "akamai", "incapsula")
+
+
+def _diag_response(r: requests.Response, *args: Any, **kwargs: Any) -> None:
+    """진단 모드: 모든 응답의 상태 코드/크기/차단 흔적을 출력"""
+    head = r.text[:20000]
+    title_m = re.search(r"<title[^>]*>(.*?)</title>", head, re.S | re.I)
+    title = _clean_text(title_m.group(1))[:60] if title_m else ""
+    hints = [h for h in _BLOCK_HINTS if h in head.lower()]
+    u = urlsplit(r.url)
+    redirects = "->".join(str(x.status_code) for x in r.history)
+    print(
+        f"[diag] {r.status_code}{' (redirect ' + redirects + ')' if redirects else ''} "
+        f"{u.netloc}{u.path} len={len(r.content)} server={r.headers.get('server', '')!r} "
+        f"title={title!r} hints={hints}",
+        flush=True,
+    )
+
+
+def _diag_error(e: Exception) -> None:
+    if DIAG:
+        print(f"[diag] ERROR {type(e).__name__}: {str(e)[:200]}", flush=True)
 
 
 def _clean_text(text: str) -> str:
@@ -135,7 +161,8 @@ def fetch_steam_deals(session: requests.Session) -> list[dict[str, Any]]:
                     "is_aaa": 1 if is_aaa else 0,
                     "aaa_reason": reason,
                 }
-        except Exception:
+        except Exception as e:
+            _diag_error(e)
             break
 
     # 2) Steam Store Search (KR and US) for top specials (games only: category1=998)
@@ -210,7 +237,8 @@ def fetch_steam_deals(session: requests.Session) -> list[dict[str, Any]]:
                         "is_aaa": 1 if is_aaa else 0,
                         "aaa_reason": reason,
                     }
-            except Exception:
+            except Exception as e:
+                _diag_error(e)
                 break
 
     # 3) Fetch KR prices for CheapShark AAA >=80% appids not yet in KR results
@@ -258,7 +286,8 @@ def fetch_steam_deals(session: requests.Session) -> list[dict[str, Any]]:
                         "is_aaa": 1 if is_aaa else 0,
                         "aaa_reason": reason,
                     }
-        except Exception:
+        except Exception as e:
+            _diag_error(e)
             pass
 
     return list(deals.values())
@@ -343,7 +372,8 @@ def fetch_psn_deals(session: requests.Session) -> list[dict[str, Any]]:
                     }
                 if min_seen < 80:
                     break
-            except Exception:
+            except Exception as e:
+                _diag_error(e)
                 break
     return list(deals.values())
 
@@ -406,7 +436,8 @@ def fetch_nintendo_deals(session: requests.Session) -> list[dict[str, Any]]:
                 }
             if f"?p={page + 1}" not in r.text and f"p={page + 1}" not in r.text:
                 break
-        except Exception:
+        except Exception as e:
+            _diag_error(e)
             break
 
     # 2) Nintendo Overseas (Nintendo Europe official Solr API, EUR)
@@ -457,7 +488,8 @@ def fetch_nintendo_deals(session: requests.Session) -> list[dict[str, Any]]:
                     "is_aaa": 1 if is_aaa else 0,
                     "aaa_reason": reason,
                 }
-    except Exception:
+    except Exception as e:
+        _diag_error(e)
         pass
 
     return list(deals.values())
@@ -473,8 +505,13 @@ def build_payload(deals: list[dict[str, Any]], last_updated: str | None, static:
 def collect_all_deals() -> list[dict[str, Any]]:
     session = requests.Session()
     session.headers.update(HEADERS)
+    if DIAG:
+        session.hooks["response"].append(_diag_response)
     all_deals: list[dict[str, Any]] = []
-    all_deals.extend(fetch_steam_deals(session))
-    all_deals.extend(fetch_psn_deals(session))
-    all_deals.extend(fetch_nintendo_deals(session))
+    for name, fn in (("steam", fetch_steam_deals), ("playstation", fetch_psn_deals), ("nintendo", fetch_nintendo_deals)):
+        got = fn(session)
+        if DIAG:
+            by_region = {r: sum(1 for d in got if d["region"] == r) for r in ("kr", "global")}
+            print(f"[diag] SUMMARY {name}: {by_region}", flush=True)
+        all_deals.extend(got)
     return all_deals
