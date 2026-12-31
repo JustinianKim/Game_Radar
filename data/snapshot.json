@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-31T16:44:12.530607+00:00",
+ "collected_at": "2026-12-31T16:46:41.635494+00:00",
  "deals": [
   {
    "id": "nintendo_global_70010000000244",
@@ -1580,7 +1580,10 @@
    "store_url": "https://store.steampowered.com/app/1142710/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
+   "rating": 72,
+   "rating_count": 59281,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_global_1282100",
@@ -1597,7 +1600,10 @@
    "store_url": "https://store.steampowered.com/app/1282100/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀",
+   "rating": 84,
+   "rating_count": 27987,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_global_1372280",
@@ -1614,7 +1620,10 @@
    "store_url": "https://store.steampowered.com/app/1372280/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀",
+   "rating": 92,
+   "rating_count": 5470,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_global_1693980",
@@ -1631,7 +1640,10 @@
    "store_url": "https://store.steampowered.com/app/1693980/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
+   "rating": 89,
+   "rating_count": 33819,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_global_2208920",
@@ -1648,7 +1660,10 @@
    "store_url": "https://store.steampowered.com/app/2208920/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
+   "rating": 68,
+   "rating_count": 16057,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_global_281990",
@@ -1665,7 +1680,10 @@
    "store_url": "https://store.steampowered.com/app/281990/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀",
+   "rating": 83,
+   "rating_count": 78997,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_global_2842040",
@@ -1682,7 +1700,10 @@
    "store_url": "https://store.steampowered.com/app/2842040/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 $69.99 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 $69.99 · 풀프라이스 타이틀",
+   "rating": 71,
+   "rating_count": 8621,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_global_289070",
@@ -1699,7 +1720,10 @@
    "store_url": "https://store.steampowered.com/app/289070/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
+   "rating": 85,
+   "rating_count": 108716,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_global_2909400",
@@ -1716,7 +1740,10 @@
    "store_url": "https://store.steampowered.com/app/2909400/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀",
+   "rating": 77,
+   "rating_count": 15038,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_global_368260",
@@ -1733,7 +1760,10 @@
    "store_url": "https://store.steampowered.com/app/368260/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
+   "rating": 83,
+   "rating_count": 12088,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_global_392160",
@@ -1750,7 +1780,10 @@
    "store_url": "https://store.steampowered.com/app/392160/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀",
+   "rating": 78,
+   "rating_count": 14391,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_global_397540",
@@ -1767,7 +1800,10 @@
    "store_url": "https://store.steampowered.com/app/397540/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
+   "rating": 81,
+   "rating_count": 60700,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_global_435150",
@@ -1784,7 +1820,10 @@
    "store_url": "https://store.steampowered.com/app/435150/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 $84.98 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 $84.98 · 풀프라이스 타이틀",
+   "rating": 95,
+   "rating_count": 84376,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_global_534380",
@@ -1801,7 +1840,10 @@
    "store_url": "https://store.steampowered.com/app/534380/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
+   "rating": 77,
+   "rating_count": 70572,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_global_612880",
@@ -1818,7 +1860,10 @@
    "store_url": "https://store.steampowered.com/app/612880/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
+   "rating": 78,
+   "rating_count": 18172,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_global_668580",
@@ -1835,7 +1880,10 @@
    "store_url": "https://store.steampowered.com/app/668580/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
+   "rating": 77,
+   "rating_count": 14841,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_global_801800",
@@ -1852,7 +1900,10 @@
    "store_url": "https://store.steampowered.com/app/801800/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀",
+   "rating": 76,
+   "rating_count": 3487,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_global_812140",
@@ -1869,7 +1920,10 @@
    "store_url": "https://store.steampowered.com/app/812140/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
+   "rating": 89,
+   "rating_count": 61036,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_global_960170",
@@ -1886,7 +1940,10 @@
    "store_url": "https://store.steampowered.com/app/960170/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀",
+   "rating": 92,
+   "rating_count": 18137,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_global_990080",
@@ -1903,7 +1960,10 @@
    "store_url": "https://store.steampowered.com/app/990080/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
+   "rating": 91,
+   "rating_count": 146443,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_1142710",
@@ -1920,7 +1980,10 @@
    "store_url": "https://store.steampowered.com/app/1142710/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩60,000 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 ₩60,000 · 풀프라이스 타이틀",
+   "rating": 72,
+   "rating_count": 59281,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_1282100",
@@ -1937,7 +2000,10 @@
    "store_url": "https://store.steampowered.com/app/1282100/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩53,000 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 ₩53,000 · 풀프라이스 타이틀",
+   "rating": 84,
+   "rating_count": 27987,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_1372280",
@@ -1954,7 +2020,10 @@
    "store_url": "https://store.steampowered.com/app/1372280/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩54,800 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 ₩54,800 · 풀프라이스 타이틀",
+   "rating": 92,
+   "rating_count": 5470,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_1446780",
@@ -1971,7 +2040,10 @@
    "store_url": "https://store.steampowered.com/app/1446780/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩49,800 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 ₩49,800 · 풀프라이스 타이틀",
+   "rating": 87,
+   "rating_count": 35680,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_1462040",
@@ -1988,7 +2060,10 @@
    "store_url": "https://store.steampowered.com/app/1462040/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩49,800 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 ₩49,800 · 풀프라이스 타이틀",
+   "rating": 86,
+   "rating_count": 23116,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_1684350",
@@ -2005,7 +2080,10 @@
    "store_url": "https://store.steampowered.com/app/1684350/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩37,500 · AAA 인증"
+   "aaa_reason": "정가 ₩37,500 · AAA 인증",
+   "rating": 82,
+   "rating_count": 1793,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_1693980",
@@ -2022,7 +2100,10 @@
    "store_url": "https://store.steampowered.com/app/1693980/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩66,000 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 ₩66,000 · 풀프라이스 타이틀",
+   "rating": 89,
+   "rating_count": 33819,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_2072450",
@@ -2039,7 +2120,10 @@
    "store_url": "https://store.steampowered.com/app/2072450/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩79,800 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 ₩79,800 · 풀프라이스 타이틀",
+   "rating": 89,
+   "rating_count": 1229,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_2208920",
@@ -2056,7 +2140,10 @@
    "store_url": "https://store.steampowered.com/app/2208920/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩65,000 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 ₩65,000 · 풀프라이스 타이틀",
+   "rating": 68,
+   "rating_count": 16057,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_281990",
@@ -2073,7 +2160,10 @@
    "store_url": "https://store.steampowered.com/app/281990/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩55,000 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 ₩55,000 · 풀프라이스 타이틀",
+   "rating": 83,
+   "rating_count": 78997,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_2842040",
@@ -2090,7 +2180,10 @@
    "store_url": "https://store.steampowered.com/app/2842040/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩79,000 · AAA 인증"
+   "aaa_reason": "정가 ₩79,000 · AAA 인증",
+   "rating": 71,
+   "rating_count": 8621,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_289070",
@@ -2107,7 +2200,10 @@
    "store_url": "https://store.steampowered.com/app/289070/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩65,000 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 ₩65,000 · 풀프라이스 타이틀",
+   "rating": 85,
+   "rating_count": 108716,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_2909400",
@@ -2124,7 +2220,10 @@
    "store_url": "https://store.steampowered.com/app/2909400/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩62,800 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 ₩62,800 · 풀프라이스 타이틀",
+   "rating": 77,
+   "rating_count": 15038,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_368260",
@@ -2141,7 +2240,10 @@
    "store_url": "https://store.steampowered.com/app/368260/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩67,800 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 ₩67,800 · 풀프라이스 타이틀",
+   "rating": 83,
+   "rating_count": 12088,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_392160",
@@ -2158,7 +2260,10 @@
    "store_url": "https://store.steampowered.com/app/392160/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩53,000 · AAA 인증"
+   "aaa_reason": "정가 ₩53,000 · AAA 인증",
+   "rating": 78,
+   "rating_count": 14391,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_397540",
@@ -2175,7 +2280,10 @@
    "store_url": "https://store.steampowered.com/app/397540/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩64,900 · AAA 인증"
+   "aaa_reason": "정가 ₩64,900 · AAA 인증",
+   "rating": 81,
+   "rating_count": 60700,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_435150",
@@ -2192,7 +2300,10 @@
    "store_url": "https://store.steampowered.com/app/435150/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩97,000 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 ₩97,000 · 풀프라이스 타이틀",
+   "rating": 95,
+   "rating_count": 84376,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_534380",
@@ -2209,7 +2320,10 @@
    "store_url": "https://store.steampowered.com/app/534380/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩66,000 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 ₩66,000 · 풀프라이스 타이틀",
+   "rating": 77,
+   "rating_count": 70572,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_612880",
@@ -2226,7 +2340,10 @@
    "store_url": "https://store.steampowered.com/app/612880/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩67,000 · AAA 인증"
+   "aaa_reason": "정가 ₩67,000 · AAA 인증",
+   "rating": 78,
+   "rating_count": 18172,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_668580",
@@ -2243,7 +2360,10 @@
    "store_url": "https://store.steampowered.com/app/668580/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩69,800 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 ₩69,800 · 풀프라이스 타이틀",
+   "rating": 77,
+   "rating_count": 14841,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_801800",
@@ -2260,7 +2380,10 @@
    "store_url": "https://store.steampowered.com/app/801800/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩53,000 · AAA 인증"
+   "aaa_reason": "정가 ₩53,000 · AAA 인증",
+   "rating": 76,
+   "rating_count": 3487,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_812140",
@@ -2277,7 +2400,10 @@
    "store_url": "https://store.steampowered.com/app/812140/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩65,000 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 ₩65,000 · 풀프라이스 타이틀",
+   "rating": 89,
+   "rating_count": 61036,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_883710",
@@ -2294,7 +2420,10 @@
    "store_url": "https://store.steampowered.com/app/883710/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩49,800 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 ₩49,800 · 풀프라이스 타이틀",
+   "rating": 96,
+   "rating_count": 62017,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_960170",
@@ -2311,7 +2440,10 @@
    "store_url": "https://store.steampowered.com/app/960170/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩49,800 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 ₩49,800 · 풀프라이스 타이틀",
+   "rating": 92,
+   "rating_count": 18137,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_990080",
@@ -2328,7 +2460,10 @@
    "store_url": "https://store.steampowered.com/app/990080/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩79,800 · 풀프라이스 타이틀"
+   "aaa_reason": "정가 ₩79,800 · 풀프라이스 타이틀",
+   "rating": 91,
+   "rating_count": 146443,
+   "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_996580",
@@ -2345,7 +2480,10 @@
    "store_url": "https://store.steampowered.com/app/996580/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩55,900 · AAA 인증"
+   "aaa_reason": "정가 ₩55,900 · AAA 인증",
+   "rating": 91,
+   "rating_count": 9626,
+   "rating_source": "스팀 유저 평가"
   }
  ]
 }
