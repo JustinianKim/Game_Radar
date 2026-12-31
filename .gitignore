@@ -5,3 +5,4 @@ deals.db
 .venv/
 venv/
 _site/
+samples/

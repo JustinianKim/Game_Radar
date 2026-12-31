@@ -3,504 +3,303 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0f17" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Game Radar · AAA 초특가 레이더</title>
+  <meta name="theme-color" content="#e60012" />
+  <title>게임 레이더 · AAA 초특가</title>
   <style>
-    :root {
-      --bg: #0b0f17;
-      --surface: #131a26;
-      --surface-2: #1b2434;
-      --border: #263147;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --hot: #ef4444;
-      --psn: #2563eb;
-      --nintendo: #dc2626;
-      --steam: #0ea5e9;
-      --kr: #10b981;
-      --global: #a855f7;
-    }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
-      line-height: 1.45;
-      padding-bottom: 48px;
+      background: #fff;
+      color: #111;
+      font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
     }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    img { display: block; }
 
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 0 14px;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(11, 15, 23, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 0 10px;
-    }
-
-    .header-top {
+    /* 상단 빨간 띠 */
+    .top {
+      background: #e60012;
+      color: #fff;
+      padding: 14px 14px 12px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: flex-end;
       gap: 10px;
-      margin-bottom: 10px;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .brand h1 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-    }
-    .badge-live {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-
-    .refresh-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .refresh-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .spin { display: inline-block; animation: spin 0.9s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 8px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 7px 11px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      cursor: pointer;
-      user-select: none;
-      transition: all 0.15s ease;
-    }
-    .pill.active {
-      color: #fff;
-      border-color: transparent;
-    }
-    .pill[data-key="kr"].active { background: rgba(16, 185, 129, 0.22); border-color: var(--kr); color: #6ee7b7; }
-    .pill[data-key="global"].active { background: rgba(168, 85, 247, 0.22); border-color: var(--global); color: #d8b4fe; }
-    .pill[data-key="playstation"].active { background: rgba(37, 99, 235, 0.25); border-color: var(--psn); color: #93c5fd; }
-    .pill[data-key="nintendo"].active { background: rgba(220, 38, 38, 0.25); border-color: var(--nintendo); color: #fca5a5; }
-    .pill[data-key="steam"].active { background: rgba(14, 165, 233, 0.25); border-color: var(--steam); color: #7dd3fc; }
-
-    .discount-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 3px;
-      margin-bottom: 8px;
-    }
-    .discount-switch button {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 6px;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .discount-switch button.active {
-      background: var(--hot);
-      color: #fff;
-      box-shadow: 0 2px 10px rgba(239, 68, 68, 0.35);
-    }
-
-    .search-wrap {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .search-input {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--accent); }
-
-    .status-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 2px 8px;
+    .brand { font-size: 28px; font-weight: 900; letter-spacing: -1.5px; line-height: 1; }
+    .sub {
+      display: inline-block;
+      margin-top: 7px;
+      background: #ffde00;
+      color: #111;
       font-size: 12px;
-      color: var(--muted);
+      font-weight: 800;
+      padding: 3px 7px;
     }
-    .status-count strong { color: var(--text); font-size: 13px; }
-
-    .deal-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .card {
-      display: flex;
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.12s ease, border-color 0.15s ease;
-    }
-    .card:active { transform: scale(0.985); }
-    .card:hover { border-color: #3b4b6b; }
-
-    .thumb-wrap {
-      position: relative;
-      flex: 0 0 112px;
-      height: 76px;
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--surface-2);
-    }
-    .thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .disc-badge {
-      position: absolute;
-      top: 5px;
-      left: 5px;
-      background: var(--hot);
+    .refresh {
+      background: none;
+      border: 2px solid #fff;
       color: #fff;
       font-size: 12px;
       font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 6px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+      padding: 6px 9px;
+      white-space: nowrap;
     }
+    .refresh:disabled { opacity: 0.6; }
 
-    .card-body {
+    /* 옵션 */
+    .opts { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .seg { display: flex; border: 2px solid #111; }
+    .seg button {
       flex: 1;
-      min-width: 0;
+      background: #fff;
+      border: none;
+      padding: 10px 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .seg button + button { border-left: 2px solid #111; }
+    .seg button.on { background: #111; color: #ffde00; }
+
+    .plat { display: flex; gap: 8px; }
+    .plat button {
+      flex: 1;
+      background: #e60012;
+      color: #fff;
+      border: 2px solid #111;
+      padding: 9px 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .plat button.off {
+      background: #fff;
+      color: #aaa;
+      border-color: #ccc;
+      text-decoration: line-through;
+    }
+
+    .search {
+      width: 100%;
+      border: 2px solid #111;
+      padding: 9px 10px;
+      font-size: 15px;
+      outline: none;
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+    .search:focus { border-color: #e60012; }
+
+    .status {
       display: flex;
-      flex-direction: column;
       justify-content: space-between;
+      align-items: baseline;
+      padding: 8px 14px;
+      border-top: 2px solid #111;
+      font-size: 12px;
+      color: #555;
     }
+    .status b { color: #e60012; font-size: 16px; font-weight: 900; }
 
-    .badges {
+    /* 2열 진열 */
+    .grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid #111; }
+    @media (min-width: 560px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+    .item {
+      position: relative;
+      display: block;
+      padding: 10px;
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px dashed #aaa;
+      border-right: 1px dashed #aaa;
+    }
+    .item:active { background: #fff8cc; }
+    .item img, .item .noimg { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #eee; }
+    .off-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #e60012;
+      color: #fff;
       display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 4px;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -1px;
     }
-    .tag {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 5px;
-      text-transform: uppercase;
-    }
-    .tag-playstation { background: rgba(37, 99, 235, 0.25); color: #93c5fd; }
-    .tag-nintendo { background: rgba(220, 38, 38, 0.25); color: #fca5a5; }
-    .tag-steam { background: rgba(14, 165, 233, 0.25); color: #7dd3fc; }
-    .tag-kr { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
-    .tag-global { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; }
-
-    .title {
-      font-size: 14px;
-      font-weight: 700;
-      margin: 0 0 4px;
+    .off-badge small { font-size: 11px; }
+    .name {
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 6px;
+      line-height: 1.3;
+      height: 34px;
+      overflow: hidden;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
-      overflow: hidden;
     }
-
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .prices {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-    }
-    .sale-price {
-      font-size: 15px;
-      font-weight: 800;
-      color: #4ade80;
-    }
-    .orig-price {
-      font-size: 12px;
-      color: var(--muted);
-      text-decoration: line-through;
-    }
-    .aaa-note {
-      font-size: 11px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 170px;
-    }
+    .meta { font-size: 11px; color: #666; margin-top: 2px; }
+    .old { font-size: 12px; color: #777; text-decoration: line-through; margin-top: 4px; }
+    .price { font-size: 21px; font-weight: 900; color: #e60012; letter-spacing: -0.5px; }
 
     .empty {
+      grid-column: 1 / -1;
+      padding: 40px 20px;
       text-align: center;
-      padding: 48px 20px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 16px;
-      color: var(--muted);
       font-size: 14px;
+      color: #555;
+      line-height: 1.6;
     }
-    .empty strong { display: block; color: var(--text); font-size: 16px; margin-bottom: 6px; }
+    .empty strong { display: block; font-size: 17px; color: #111; margin-bottom: 4px; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <div class="header-top">
-        <div class="brand">
-          <h1>🎮 Game Radar</h1>
-          <span class="badge-live">AAA 초특가</span>
-        </div>
-        <button class="refresh-btn" id="refreshBtn" onclick="refreshDeals()">
-          <span id="refreshIcon">↻</span>
-          <span>데이터 갱신</span>
-        </button>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="brand">게임 레이더</div>
+        <div class="sub">플스·닌텐도·스팀 AAA 초특가</div>
       </div>
-
-      <!-- 90%+ / 80%+ Discount Switch -->
-      <div class="discount-switch">
-        <button id="btn90" class="active" onclick="setMinDiscount(90)">🔥 90% 이상</button>
-        <button id="btn80" onclick="setMinDiscount(80)">⚡ 80% 이상 (확장)</button>
-      </div>
-
-      <!-- Region Toggles -->
-      <div class="filter-row">
-        <button class="pill active" data-group="region" data-key="kr" onclick="togglePill(this)">🇰🇷 한국 ON</button>
-        <button class="pill active" data-group="region" data-key="global" onclick="togglePill(this)">🌎 해외 ON</button>
-      </div>
-
-      <!-- Platform Toggles -->
-      <div class="filter-row">
-        <button class="pill active" data-group="platform" data-key="playstation" onclick="togglePill(this)">플스</button>
-        <button class="pill active" data-group="platform" data-key="nintendo" onclick="togglePill(this)">닌텐도</button>
-        <button class="pill active" data-group="platform" data-key="steam" onclick="togglePill(this)">스팀</button>
-      </div>
-
-      <div class="search-wrap">
-        <input id="searchInput" class="search-input" type="search" placeholder="게임 제목 검색..." oninput="debouncedLoad()" />
-      </div>
+      <button class="refresh" id="refreshBtn" onclick="refreshDeals()" style="display:none">데이터 갱신</button>
     </div>
-  </header>
 
-  <main class="container">
-    <div class="status-bar">
-      <span class="status-count">검색 결과 <strong id="countLabel">0</strong>개</span>
-      <span id="updatedLabel">업데이트 확인 중...</span>
+    <div class="opts">
+      <div class="seg" id="regionSeg">
+        <button data-v="kr" class="on">한국 전용</button>
+        <button data-v="all">해외 포함</button>
+      </div>
+      <div class="seg" id="discSeg">
+        <button data-v="90" class="on">90% 이상</button>
+        <button data-v="80">80% 이상</button>
+      </div>
+      <div class="plat" id="platBtns">
+        <button data-v="playstation">플스</button>
+        <button data-v="nintendo">닌텐도</button>
+        <button data-v="steam">스팀</button>
+      </div>
+      <input id="searchInput" class="search" type="search" placeholder="게임 제목 검색" />
     </div>
-    <div id="dealList" class="deal-list"></div>
-  </main>
+
+    <div class="status">
+      <span>총 <b id="countLabel">0</b>개</span>
+      <span id="updatedLabel">불러오는 중...</span>
+    </div>
+    <div class="grid" id="dealList"></div>
+  </div>
 
   <script>
     const state = {
+      region: "kr",          // "kr" = 한국 전용, "all" = 해외 포함
       minDiscount: 90,
-      regions: new Set(["kr", "global"]),
       platforms: new Set(["playstation", "nintendo", "steam"]),
     };
+    const P = { playstation: "플스", nintendo: "닌텐도", steam: "스팀" };
+    const R = { kr: "한국", global: "해외" };
+    let cache = null;
 
-    const PLATFORM_LABEL = {
-      playstation: "PlayStation",
-      nintendo: "Nintendo",
-      steam: "Steam",
-    };
+    const esc = s => String(s || "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-    let searchTimer = null;
-    function debouncedLoad() {
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(loadDeals, 220);
+    function bindSeg(id, onPick) {
+      const el = document.getElementById(id);
+      el.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
+        el.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === btn));
+        onPick(btn.dataset.v);
+        render();
+      }));
     }
+    bindSeg("regionSeg", v => { state.region = v; });
+    bindSeg("discSeg", v => { state.minDiscount = Number(v); });
 
-    function setMinDiscount(val) {
-      state.minDiscount = val;
-      document.getElementById("btn90").classList.toggle("active", val === 90);
-      document.getElementById("btn80").classList.toggle("active", val === 80);
-      loadDeals();
-    }
+    document.querySelectorAll("#platBtns button").forEach(btn => btn.addEventListener("click", () => {
+      const key = btn.dataset.v;
+      if (state.platforms.has(key)) state.platforms.delete(key); else state.platforms.add(key);
+      btn.classList.toggle("off", !state.platforms.has(key));
+      render();
+    }));
 
-    function togglePill(el) {
-      const group = el.dataset.group;
-      const key = el.dataset.key;
-      const targetSet = group === "region" ? state.regions : state.platforms;
-      if (targetSet.has(key)) {
-        targetSet.delete(key);
-        el.classList.remove("active");
-      } else {
-        targetSet.add(key);
-        el.classList.add("active");
-      }
-      if (group === "region") {
-        const prefix = key === "kr" ? "🇰🇷 한국" : "🌎 해외";
-        el.textContent = `${prefix} ${targetSet.has(key) ? "ON" : "OFF"}`;
-      }
-      loadDeals();
-    }
+    let timer = null;
+    document.getElementById("searchInput").addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(render, 200);
+    });
 
     function formatTime(iso) {
-      if (!iso) return "데이터 없음 (갱신 필요)";
-      const d = new Date(iso);
-      return "갱신: " + d.toLocaleString("ko-KR", {
-        month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit"
-      });
+      if (!iso) return "데이터 없음";
+      return new Date(iso).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) + " 기준";
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    let cache = null;
     async function fetchData(force) {
       if (!cache || force) {
         const res = await fetch(`deals.json?t=${Date.now()}`);
         cache = await res.json();
-        // 공개 웹(정적) 버전은 자동 갱신이므로 수동 갱신 버튼 숨김
+        // 공개 웹은 자동 갱신이라 버튼 숨김, PC 로컬 서버에서만 표시
         document.getElementById("refreshBtn").style.display = cache.static ? "none" : "";
       }
       return cache;
     }
 
-    async function loadDeals(force = false) {
+    async function render(force = false) {
       const raw = await fetchData(force);
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const seen = new Set();
       const deals = raw.deals
         .filter(d => d.discount_pct >= state.minDiscount
-          && state.regions.has(d.region)
+          && (state.region === "all" || d.region === "kr")
           && state.platforms.has(d.platform)
           && (!q || d.title.toLowerCase().includes(q)))
         .filter(d => {
-          // 한국/해외 동시 선택 시 같은 게임은 1건만 (한국 우선)
+          // 해외 포함일 때 같은 게임은 한국 가격 우선으로 1건만
           const id = d.platform === "steam" ? d.id.split("_").pop() : d.title.toLowerCase().trim();
           const key = d.platform + "|" + id;
           if (seen.has(key)) return false;
           seen.add(key);
           return true;
         });
-      const data = { deals, count: deals.length };
 
-      document.getElementById("countLabel").textContent = data.count;
-      document.getElementById("updatedLabel").textContent =
-        formatTime(raw.last_updated) + (raw.static ? " · 6시간마다 자동" : "");
+      document.getElementById("countLabel").textContent = deals.length;
+      document.getElementById("updatedLabel").textContent = formatTime(raw.last_updated);
 
-      const listEl = document.getElementById("dealList");
-      if (!data.deals.length) {
-        listEl.innerHTML = `
-          <div class="empty">
-            <strong>조건에 맞는 할인 게임이 없습니다</strong>
-            ${state.minDiscount === 90 ? "상단의 <b>⚡ 80% 이상 (확장)</b>을 눌러보거나, 한국/해외 옵션을 켜보세요." : "필터 조건을 넓히거나 데이터 갱신을 눌러보세요."}
-          </div>
-        `;
+      const list = document.getElementById("dealList");
+      if (!deals.length) {
+        const tips = [];
+        if (state.minDiscount === 90) tips.push("<b>80% 이상</b>");
+        if (state.region === "kr") tips.push("<b>해외 포함</b>");
+        list.innerHTML = `<div class="empty"><strong>조건에 맞는 게임이 없습니다</strong>
+          ${tips.length ? tips.join(" 또는 ") + "을 눌러 보세요." : "다른 기기를 켜 보세요."}</div>`;
         return;
       }
 
-      listEl.innerHTML = data.deals.map(d => `
-        <a class="card" href="${escapeHtml(d.store_url)}" target="_blank" rel="noopener noreferrer">
-          <div class="thumb-wrap">
-            ${d.image_url ? `<img src="${escapeHtml(d.image_url)}" alt="" loading="lazy" />` : ""}
-            <span class="disc-badge">-${d.discount_pct}%</span>
-          </div>
-          <div class="card-body">
-            <div>
-              <div class="badges">
-                <span class="tag tag-${d.platform}">${PLATFORM_LABEL[d.platform] || d.platform}</span>
-                <span class="tag tag-${d.region}">${d.region === "kr" ? "한국" : "해외"}</span>
-              </div>
-              <h2 class="title">${escapeHtml(d.title)}</h2>
-            </div>
-            <div class="price-row">
-              <div class="prices">
-                <span class="sale-price">${escapeHtml(d.sale_price_fmt)}</span>
-                <span class="orig-price">${escapeHtml(d.regular_price_fmt)}</span>
-              </div>
-              <span class="aaa-note">${escapeHtml(d.aaa_reason || "")}</span>
-            </div>
-          </div>
-        </a>
-      `).join("");
+      list.innerHTML = deals.map(d => `
+        <a class="item" href="${esc(d.store_url)}" target="_blank" rel="noopener noreferrer">
+          ${d.image_url ? `<img src="${esc(d.image_url)}" alt="" loading="lazy">` : `<div class="noimg"></div>`}
+          <div class="off-badge">${d.discount_pct}<small>%</small></div>
+          <div class="name">${esc(d.title)}</div>
+          <div class="meta">${P[d.platform]} · ${R[d.region]}</div>
+          <div class="old">${esc(d.regular_price_fmt)}</div>
+          <div class="price">${esc(d.sale_price_fmt)}</div>
+        </a>`).join("");
     }
 
     async function refreshDeals() {
       const btn = document.getElementById("refreshBtn");
-      const icon = document.getElementById("refreshIcon");
       btn.disabled = true;
-      icon.classList.add("spin");
+      btn.textContent = "갱신 중...";
       try {
         await fetch("api/refresh", { method: "POST" });
-        await loadDeals(true);
+        await render(true);
       } finally {
         btn.disabled = false;
-        icon.classList.remove("spin");
+        btn.textContent = "데이터 갱신";
       }
     }
 
-    loadDeals();
+    render();
   </script>
 </body>
 </html>
