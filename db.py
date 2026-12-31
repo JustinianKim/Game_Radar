@@ -44,6 +44,10 @@ def init_db() -> None:
             )
             """
         )
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(deals)")}
+        for col, typ in (("rating", "INTEGER"), ("rating_count", "INTEGER"), ("rating_source", "TEXT")):
+            if col not in cols:
+                conn.execute(f"ALTER TABLE deals ADD COLUMN {col} {typ}")
         conn.execute(
             "CREATE INDEX IF NOT EXISTS idx_deals_filter ON deals (region, platform, discount_pct, is_aaa)"
         )
@@ -61,16 +65,18 @@ def replace_deals(deals: list[dict[str, Any]]) -> None:
                 sale_price, regular_price, currency,
                 sale_price_fmt, regular_price_fmt,
                 image_url, store_url, publisher,
-                is_aaa, aaa_reason, updated_at
+                is_aaa, aaa_reason, updated_at,
+                rating, rating_count, rating_source
             ) VALUES (
                 :id, :platform, :region, :title, :discount_pct,
                 :sale_price, :regular_price, :currency,
                 :sale_price_fmt, :regular_price_fmt,
                 :image_url, :store_url, :publisher,
-                :is_aaa, :aaa_reason, :updated_at
+                :is_aaa, :aaa_reason, :updated_at,
+                :rating, :rating_count, :rating_source
             )
             """,
-            [{**d, "updated_at": now} for d in deals],
+            [{"rating": None, "rating_count": None, "rating_source": None, **d, "updated_at": now} for d in deals],
         )
         conn.execute(
             "INSERT OR REPLACE INTO meta (key, value) VALUES ('last_updated', ?)",

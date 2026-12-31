@@ -484,6 +484,32 @@ def fetch_nintendo_deals(session: requests.Session) -> list[dict[str, Any]]:
     return list(deals.values())
 
 
+def attach_steam_ratings(session: requests.Session, deals: list[dict[str, Any]]) -> None:
+    """스팀 AAA 딜에 사용자 평가(전체 언어 기준 긍정 비율 %)를 붙임"""
+    appids = sorted({d["id"].split("_")[-1] for d in deals
+                     if d["platform"] == "steam" and d["is_aaa"] and d["discount_pct"] >= 80})
+    ratings: dict[str, tuple[int, int]] = {}
+    for appid in appids:
+        try:
+            r = session.get(
+                f"https://store.steampowered.com/appreviews/{appid}",
+                params={"json": 1, "language": "all", "purchase_type": "all", "num_per_page": 0},
+                timeout=12,
+            )
+            qs = r.json().get("query_summary", {}) if r.status_code == 200 else {}
+            total = int(qs.get("total_reviews") or 0)
+            if total > 0:
+                ratings[appid] = (round(int(qs.get("total_positive") or 0) * 100 / total), total)
+        except Exception as e:
+            _diag_error(e)
+        time.sleep(0.3)
+    for d in deals:
+        if d["platform"] == "steam":
+            got = ratings.get(d["id"].split("_")[-1])
+            if got:
+                d["rating"], d["rating_count"], d["rating_source"] = got[0], got[1], "스팀 유저 평가"
+
+
 def build_payload(deals: list[dict[str, Any]], last_updated: str | None, static: bool) -> dict[str, Any]:
     """AAA 딜(80%+)만 추려 웹 화면용 JSON 페이로드를 만듭니다. (필터/중복 제거는 브라우저에서 처리)"""
     rows = [d for d in deals if d.get("is_aaa") and d.get("discount_pct", 0) >= 80]
@@ -503,4 +529,5 @@ def collect_all_deals() -> list[dict[str, Any]]:
             by_region = {r: sum(1 for d in got if d["region"] == r) for r in ("kr", "global")}
             print(f"[diag] SUMMARY {name}: {by_region}", flush=True)
         all_deals.extend(got)
+    attach_steam_ratings(session, all_deals)
     return all_deals

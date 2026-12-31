@@ -72,11 +72,9 @@
       font-size: 15px;
       font-weight: 800;
     }
-    .plat button.off {
+    .plat button:not(.on) {
       background: #fff;
-      color: #aaa;
-      border-color: #ccc;
-      text-decoration: line-through;
+      color: #111;
     }
 
     .search {
@@ -144,6 +142,10 @@
       -webkit-box-orient: vertical;
     }
     .meta { font-size: 11px; color: #666; margin-top: 2px; }
+    .rating { font-size: 12px; font-weight: 800; margin-top: 3px; }
+    .rating .star { color: #e60012; }
+    .rating small { font-weight: 400; color: #777; }
+    .rating.none { font-weight: 400; color: #aaa; }
     .old { font-size: 12px; color: #777; text-decoration: line-through; margin-top: 4px; }
     .price { font-size: 21px; font-weight: 900; color: #e60012; letter-spacing: -0.5px; }
 
@@ -178,7 +180,7 @@
         <button data-v="80">80% 이상</button>
       </div>
       <div class="plat" id="platBtns">
-        <button data-v="playstation">플스</button>
+        <button data-v="playstation" class="on">플스</button>
         <button data-v="nintendo">닌텐도</button>
         <button data-v="steam">스팀</button>
       </div>
@@ -186,7 +188,7 @@
     </div>
 
     <div class="status">
-      <span>총 <b id="countLabel">0</b>개</span>
+      <span>총 <b id="countLabel">0</b>개 · 평점 높은 순</span>
       <span id="updatedLabel">불러오는 중...</span>
     </div>
     <div class="grid" id="dealList"></div>
@@ -196,7 +198,7 @@
     const state = {
       region: "kr",          // "kr" = 한국 전용, "all" = 해외 포함
       minDiscount: 90,
-      platforms: new Set(["playstation", "nintendo", "steam"]),
+      platform: localStorage.getItem("platform") || "",  // 셋 중 하나만 선택
     };
     const P = { playstation: "플스", nintendo: "닌텐도", steam: "스팀" };
     const R = { kr: "한국", global: "해외" };
@@ -216,12 +218,12 @@
     bindSeg("regionSeg", v => { state.region = v; });
     bindSeg("discSeg", v => { state.minDiscount = Number(v); });
 
-    document.querySelectorAll("#platBtns button").forEach(btn => btn.addEventListener("click", () => {
-      const key = btn.dataset.v;
-      if (state.platforms.has(key)) state.platforms.delete(key); else state.platforms.add(key);
-      btn.classList.toggle("off", !state.platforms.has(key));
-      render();
-    }));
+    function setPlatform(v) {
+      state.platform = v;
+      localStorage.setItem("platform", v);
+      document.querySelectorAll("#platBtns button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+    }
+    bindSeg("platBtns", v => setPlatform(v));
 
     let timer = null;
     document.getElementById("searchInput").addEventListener("input", () => {
@@ -246,12 +248,18 @@
 
     async function render(force = false) {
       const raw = await fetchData(force);
+      if (!state.platform) {
+        // 처음 방문: 데이터가 있는 첫 플랫폼(플스 > 닌텐도 > 스팀)
+        setPlatform(["playstation", "nintendo", "steam"].find(p => raw.deals.some(d => d.platform === p)) || "playstation");
+      } else {
+        setPlatform(state.platform);
+      }
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const seen = new Set();
       const deals = raw.deals
         .filter(d => d.discount_pct >= state.minDiscount
           && (state.region === "all" || d.region === "kr")
-          && state.platforms.has(d.platform)
+          && d.platform === state.platform
           && (!q || d.title.toLowerCase().includes(q)))
         .filter(d => {
           // 해외 포함일 때 같은 게임은 한국 가격 우선으로 1건만
@@ -260,7 +268,9 @@
           if (seen.has(key)) return false;
           seen.add(key);
           return true;
-        });
+        })
+        // 평점 높은 순 (평점 없는 게임은 뒤로), 같으면 할인율 높은 순
+        .sort((a, b) => ((b.rating ?? -1) - (a.rating ?? -1)) || (b.discount_pct - a.discount_pct));
 
       document.getElementById("countLabel").textContent = deals.length;
       document.getElementById("updatedLabel").textContent = formatTime(raw.last_updated);
@@ -271,7 +281,7 @@
         if (state.minDiscount === 90) tips.push("<b>80% 이상</b>");
         if (state.region === "kr") tips.push("<b>해외 포함</b>");
         list.innerHTML = `<div class="empty"><strong>조건에 맞는 게임이 없습니다</strong>
-          ${tips.length ? tips.join(" 또는 ") + "을 눌러 보세요." : "다른 기기를 켜 보세요."}</div>`;
+          ${tips.length ? tips.join(" 또는 ") + "을 눌러 보세요." : "다른 기기를 골라 보세요."}</div>`;
         return;
       }
 
@@ -281,6 +291,9 @@
           <div class="off-badge">${d.discount_pct}<small>%</small></div>
           <div class="name">${esc(d.title)}</div>
           <div class="meta">${P[d.platform]} · ${R[d.region]}</div>
+          ${d.rating != null
+            ? `<div class="rating"><span class="star">★</span> ${d.rating}% 긍정 <small>(${Number(d.rating_count).toLocaleString()}명)</small></div>`
+            : `<div class="rating none">평점 정보 없음</div>`}
           <div class="old">${esc(d.regular_price_fmt)}</div>
           <div class="price">${esc(d.sale_price_fmt)}</div>
         </a>`).join("");
