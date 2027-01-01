@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-12-31T23:02:35.122765+00:00",
+ "collected_at": "2027-01-01T23:02:59.759812+00:00",
  "deals": [
   {
    "id": "nintendo_global_70010000000244",
@@ -87,23 +87,6 @@
    "aaa_reason": "정가 €34.99 · WB Games"
   },
   {
-   "id": "nintendo_global_70010000000818",
-   "platform": "nintendo",
-   "region": "global",
-   "title": "Mario + Rabbids® Kingdom Battle",
-   "discount_pct": 85,
-   "sale_price": 4.49,
-   "regular_price": 29.99,
-   "currency": "EUR",
-   "sale_price_fmt": "€4.49",
-   "regular_price_fmt": "€29.99",
-   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_MarioAndRabbidsKingdomBattle_EU_image500w.jpg",
-   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Mario-Rabbids-Kingdom-Battle-1233954.html",
-   "publisher": "Ubisoft",
-   "is_aaa": 1,
-   "aaa_reason": "정가 €29.99 · Ubisoft"
-  },
-  {
    "id": "nintendo_global_70010000000966",
    "platform": "nintendo",
    "region": "global",
@@ -121,38 +104,21 @@
    "aaa_reason": "정가 €54.99 · Bandai Namco Entertainment"
   },
   {
-   "id": "nintendo_global_70010000001087",
+   "id": "nintendo_global_70010000001530",
    "platform": "nintendo",
    "region": "global",
-   "title": "Penny-Punching Princess",
-   "discount_pct": 90,
-   "sale_price": 3.99,
-   "regular_price": 39.99,
+   "title": "The LEGO® NINJAGO® Movie Videogame",
+   "discount_pct": 93,
+   "sale_price": 3.49,
+   "regular_price": 49.99,
    "currency": "EUR",
-   "sale_price_fmt": "€3.99",
-   "regular_price_fmt": "€39.99",
-   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_PennyPunchingPrincess_image500w.jpg",
-   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Penny-Punching-Princess-1358149.html",
-   "publisher": "NIS America",
+   "sale_price_fmt": "€3.49",
+   "regular_price_fmt": "€49.99",
+   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_LegoNinjagoMovieVideoGame_image500w.jpg",
+   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-LEGO-NINJAGO-Movie-Videogame-1282923.html",
+   "publisher": "WB Games",
    "is_aaa": 1,
-   "aaa_reason": "정가 €39.99 · NIS America"
-  },
-  {
-   "id": "nintendo_global_70010000001226",
-   "platform": "nintendo",
-   "region": "global",
-   "title": "The Longest Five Minutes",
-   "discount_pct": 90,
-   "sale_price": 3.99,
-   "regular_price": 39.99,
-   "currency": "EUR",
-   "sale_price_fmt": "€3.99",
-   "regular_price_fmt": "€39.99",
-   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_TheLongestFiveMinutes_image500w.jpg",
-   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Longest-Five-Minutes-1338544.html",
-   "publisher": "NIS America",
-   "is_aaa": 1,
-   "aaa_reason": "정가 €39.99 · NIS America"
+   "aaa_reason": "정가 €49.99 · WB Games"
   },
   {
    "id": "nintendo_global_70010000003401",
@@ -257,23 +223,6 @@
    "aaa_reason": "정가 €44.99 · NIS America"
   },
   {
-   "id": "nintendo_global_70010000013221",
-   "platform": "nintendo",
-   "region": "global",
-   "title": "LEGO® DC Super-Villains",
-   "discount_pct": 91,
-   "sale_price": 4.49,
-   "regular_price": 49.99,
-   "currency": "EUR",
-   "sale_price_fmt": "€4.49",
-   "regular_price_fmt": "€49.99",
-   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_LEGODCSuperVillains_enGB_image500w.jpg",
-   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/LEGO-DC-Super-Villains-1456638.html",
-   "publisher": "WB Games",
-   "is_aaa": 1,
-   "aaa_reason": "정가 €49.99 · WB Games"
-  },
-  {
    "id": "nintendo_global_70010000013357",
    "platform": "nintendo",
    "region": "global",
@@ -376,23 +325,6 @@
    "aaa_reason": "정가 €49.99 · KOEI TECMO EUROPE"
   },
   {
-   "id": "nintendo_global_70010000018076",
-   "platform": "nintendo",
-   "region": "global",
-   "title": "Mortal Kombat 11",
-   "discount_pct": 90,
-   "sale_price": 3.99,
-   "regular_price": 39.99,
-   "currency": "EUR",
-   "sale_price_fmt": "€3.99",
-   "regular_price_fmt": "€39.99",
-   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_MortalKombat11_image500w.jpg",
-   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Mortal-Kombat-11-1535030.html",
-   "publisher": "WB Games",
-   "is_aaa": 1,
-   "aaa_reason": "정가 €39.99 · WB Games"
-  },
-  {
    "id": "nintendo_global_70010000018204",
    "platform": "nintendo",
    "region": "global",
@@ -408,23 +340,6 @@
    "publisher": "Focus Entertainment",
    "is_aaa": 1,
    "aaa_reason": "정가 €35.99 · Focus Entertainment"
-  },
-  {
-   "id": "nintendo_global_70010000019003",
-   "platform": "nintendo",
-   "region": "global",
-   "title": "Destiny Connect: Tick-Tock Travelers",
-   "discount_pct": 90,
-   "sale_price": 3.59,
-   "regular_price": 35.99,
-   "currency": "EUR",
-   "sale_price_fmt": "€3.59",
-   "regular_price_fmt": "€35.99",
-   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_DestinyConnectTickTockTravelers_image500w.jpg",
-   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Destiny-Connect-Tick-Tock-Travelers-1649997.html",
-   "publisher": "NIS America",
-   "is_aaa": 1,
-   "aaa_reason": "정가 €35.99 · NIS America"
   },
   {
    "id": "nintendo_global_70010000019761",
@@ -461,23 +376,6 @@
    "aaa_reason": "정가 €44.99 · Spike Chunsoft US"
   },
   {
-   "id": "nintendo_global_70010000021758",
-   "platform": "nintendo",
-   "region": "global",
-   "title": "LEGO® Jurassic World",
-   "discount_pct": 90,
-   "sale_price": 3.49,
-   "regular_price": 34.99,
-   "currency": "EUR",
-   "sale_price_fmt": "€3.49",
-   "regular_price_fmt": "€34.99",
-   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_LegoJurassicWorld_image500w.jpg",
-   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/LEGO-Jurassic-World-1627645.html",
-   "publisher": "WB Games",
-   "is_aaa": 1,
-   "aaa_reason": "정가 €34.99 · WB Games"
-  },
-  {
    "id": "nintendo_global_70010000021882",
    "platform": "nintendo",
    "region": "global",
@@ -510,40 +408,6 @@
    "publisher": "RebellionInteract",
    "is_aaa": 1,
    "aaa_reason": "정가 €29.99 · RebellionInteract"
-  },
-  {
-   "id": "nintendo_global_70010000021931",
-   "platform": "nintendo",
-   "region": "global",
-   "title": "IMMORTALS FENYX RISING",
-   "discount_pct": 93,
-   "sale_price": 3.49,
-   "regular_price": 49.99,
-   "currency": "EUR",
-   "sale_price_fmt": "€3.49",
-   "regular_price_fmt": "€49.99",
-   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_ImmortalisFenixRising_image500w.jpg",
-   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/IMMORTALS-FENYX-RISING-1864799.html",
-   "publisher": "Ubisoft",
-   "is_aaa": 1,
-   "aaa_reason": "정가 €49.99 · Ubisoft"
-  },
-  {
-   "id": "nintendo_global_70010000025460",
-   "platform": "nintendo",
-   "region": "global",
-   "title": "LEGO® Marvel™ Super Heroes",
-   "discount_pct": 89,
-   "sale_price": 3.84,
-   "regular_price": 34.99,
-   "currency": "EUR",
-   "sale_price_fmt": "€3.84",
-   "regular_price_fmt": "€34.99",
-   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_LegoMarvelSuperHeroes_image500w.jpg",
-   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/LEGO-Marvel-Super-Heroes-2054297.html",
-   "publisher": "WB Games",
-   "is_aaa": 1,
-   "aaa_reason": "정가 €34.99 · WB Games"
   },
   {
    "id": "nintendo_global_70010000025493",
@@ -646,40 +510,6 @@
    "publisher": "RebellionInteract",
    "is_aaa": 1,
    "aaa_reason": "정가 €39.99 · RebellionInteract"
-  },
-  {
-   "id": "nintendo_global_70010000034094",
-   "platform": "nintendo",
-   "region": "global",
-   "title": "BALAN WONDERWORLD",
-   "discount_pct": 85,
-   "sale_price": 5.24,
-   "regular_price": 34.99,
-   "currency": "EUR",
-   "sale_price_fmt": "€5.24",
-   "regular_price_fmt": "€34.99",
-   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_BalanWonderworld_image500w.jpg",
-   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/BALAN-WONDERWORLD-1843111.html",
-   "publisher": "SQUARE ENIX",
-   "is_aaa": 1,
-   "aaa_reason": "정가 €34.99 · SQUARE ENIX"
-  },
-  {
-   "id": "nintendo_global_70010000034328",
-   "platform": "nintendo",
-   "region": "global",
-   "title": "Poison Control",
-   "discount_pct": 90,
-   "sale_price": 3.59,
-   "regular_price": 35.99,
-   "currency": "EUR",
-   "sale_price_fmt": "€3.59",
-   "regular_price_fmt": "€35.99",
-   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_PoisonControl_image500w.jpg",
-   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Poison-Control-1943871.html",
-   "publisher": "NIS America",
-   "is_aaa": 1,
-   "aaa_reason": "정가 €35.99 · NIS America"
   },
   {
    "id": "nintendo_global_70010000034704",
@@ -818,6 +648,23 @@
    "aaa_reason": "정가 €54.99 · Electronic Arts"
   },
   {
+   "id": "nintendo_global_70010000049041",
+   "platform": "nintendo",
+   "region": "global",
+   "title": "LEGO® Star Wars™: The Skywalker Saga",
+   "discount_pct": 91,
+   "sale_price": 5.99,
+   "regular_price": 69.99,
+   "currency": "EUR",
+   "sale_price_fmt": "€5.99",
+   "regular_price_fmt": "€69.99",
+   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_LegoStarWarsTheSkywalkerSaga_image500w.jpg",
+   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/LEGO-Star-Wars-The-Skywalker-Saga-2157160.html",
+   "publisher": "WB Games",
+   "is_aaa": 1,
+   "aaa_reason": "정가 €69.99 · WB Games"
+  },
+  {
    "id": "nintendo_global_70010000050785",
    "platform": "nintendo",
    "region": "global",
@@ -835,21 +682,21 @@
    "aaa_reason": "정가 €35.99 · NIS America"
   },
   {
-   "id": "nintendo_global_70010000053752",
+   "id": "nintendo_global_70010000053758",
    "platform": "nintendo",
    "region": "global",
-   "title": "Samba de Amigo: Party Central",
-   "discount_pct": 84,
-   "sale_price": 7.19,
-   "regular_price": 44.99,
+   "title": "Mortal Kombat 1",
+   "discount_pct": 90,
+   "sale_price": 5.24,
+   "regular_price": 49.99,
    "currency": "EUR",
-   "sale_price_fmt": "€7.19",
-   "regular_price_fmt": "€44.99",
-   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_SambaDeAmigoPartyCentral_image500w.jpg",
-   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Samba-de-Amigo-Party-Central-2337690.html",
-   "publisher": "SEGA",
+   "sale_price_fmt": "€5.24",
+   "regular_price_fmt": "€49.99",
+   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_MortalKombat1_image500w.jpg",
+   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Mortal-Kombat-1-2393191.html",
+   "publisher": "WB Games",
    "is_aaa": 1,
-   "aaa_reason": "정가 €44.99 · SEGA"
+   "aaa_reason": "정가 €49.99 · WB Games"
   },
   {
    "id": "nintendo_global_70010000056191",
@@ -937,6 +784,23 @@
    "aaa_reason": "정가 €39.99 · Spike Chunsoft US"
   },
   {
+   "id": "nintendo_global_70010000062277",
+   "platform": "nintendo",
+   "region": "global",
+   "title": "Hogwarts Legacy",
+   "discount_pct": 90,
+   "sale_price": 5.99,
+   "regular_price": 59.99,
+   "currency": "EUR",
+   "sale_price_fmt": "€5.99",
+   "regular_price_fmt": "€59.99",
+   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_HogwartsLegacy_image500w.jpg",
+   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Hogwarts-Legacy-2466200.html",
+   "publisher": "WB Games",
+   "is_aaa": 1,
+   "aaa_reason": "정가 €59.99 · WB Games"
+  },
+  {
    "id": "nintendo_global_70010000072499",
    "platform": "nintendo",
    "region": "global",
@@ -1005,23 +869,6 @@
    "aaa_reason": "정가 €44.99 · KOEI TECMO EUROPE"
   },
   {
-   "id": "nintendo_global_70010000101699",
-   "platform": "nintendo",
-   "region": "global",
-   "title": "FINAL FANTASY VII REMAKE INTERGRADE",
-   "discount_pct": 80,
-   "sale_price": 7.99,
-   "regular_price": 54.99,
-   "currency": "EUR",
-   "sale_price_fmt": "€7.99",
-   "regular_price_fmt": "€54.99",
-   "image_url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/finalfantasyviiremakeintegrade/1x1_NSwitch2_FinalFantasyVIIRemakeI_image500w.jpg",
-   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/FINAL-FANTASY-VII-REMAKE-INTERGRADE-2789733.html",
-   "publisher": "SQUARE ENIX",
-   "is_aaa": 1,
-   "aaa_reason": "정가 €54.99 · SQUARE ENIX"
-  },
-  {
    "id": "nintendo_global_70070000010406",
    "platform": "nintendo",
    "region": "global",
@@ -1039,91 +886,6 @@
    "aaa_reason": "정가 €39.99 · 2K"
   },
   {
-   "id": "nintendo_global_70070000013577",
-   "platform": "nintendo",
-   "region": "global",
-   "title": "LEGO® Star Wars™: The Skywalker Saga",
-   "discount_pct": 90,
-   "sale_price": 4.99,
-   "regular_price": 69.99,
-   "currency": "EUR",
-   "sale_price_fmt": "€4.99",
-   "regular_price_fmt": "€69.99",
-   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_LegoStarWarsTheSkywalkerSaga_image500w.jpg",
-   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/LEGO-Star-Wars-The-Skywalker-Saga-2157160.html",
-   "publisher": "WB Games",
-   "is_aaa": 1,
-   "aaa_reason": "정가 €69.99 · WB Games"
-  },
-  {
-   "id": "nintendo_global_70070000013659",
-   "platform": "nintendo",
-   "region": "global",
-   "title": "Life is Strange Arcadia Bay Collection",
-   "discount_pct": 80,
-   "sale_price": 6.59,
-   "regular_price": 32.99,
-   "currency": "EUR",
-   "sale_price_fmt": "€6.59",
-   "regular_price_fmt": "€32.99",
-   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_LifeIsStrangeRemastered_image500w.jpg",
-   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Life-is-Strange-Arcadia-Bay-Collection-1987415.html",
-   "publisher": "Square Enix Europe LTD",
-   "is_aaa": 1,
-   "aaa_reason": "정가 €32.99 · Square Enix Europe LTD"
-  },
-  {
-   "id": "nintendo_global_70070000014382",
-   "platform": "nintendo",
-   "region": "global",
-   "title": "Mario + Rabbids Sparks of Hope",
-   "discount_pct": 85,
-   "sale_price": 7.49,
-   "regular_price": 49.99,
-   "currency": "EUR",
-   "sale_price_fmt": "€7.49",
-   "regular_price_fmt": "€49.99",
-   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_MarioAndRabbidsSparksOfHope_enGB_image500w.jpg",
-   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Mario-Rabbids-Sparks-of-Hope-1986931.html",
-   "publisher": "Ubisoft",
-   "is_aaa": 1,
-   "aaa_reason": "정가 €49.99 · Ubisoft"
-  },
-  {
-   "id": "nintendo_global_70070000018758",
-   "platform": "nintendo",
-   "region": "global",
-   "title": "DRAGON QUEST MONSTERS: The Dark Prince",
-   "discount_pct": 85,
-   "sale_price": 5.24,
-   "regular_price": 34.99,
-   "currency": "EUR",
-   "sale_price_fmt": "€5.24",
-   "regular_price_fmt": "€34.99",
-   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_DragonQuestMonstersTheDarkPrince_EN_image500w.jpg",
-   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/DRAGON-QUEST-MONSTERS-The-Dark-Prince-2402769.html",
-   "publisher": "SQUARE ENIX",
-   "is_aaa": 1,
-   "aaa_reason": "정가 €34.99 · SQUARE ENIX"
-  },
-  {
-   "id": "nintendo_global_70070000019472",
-   "platform": "nintendo",
-   "region": "global",
-   "title": "Hogwarts Legacy",
-   "discount_pct": 90,
-   "sale_price": 4.99,
-   "regular_price": 49.99,
-   "currency": "EUR",
-   "sale_price_fmt": "€4.99",
-   "regular_price_fmt": "€49.99",
-   "image_url": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_HogwartsLegacy_image500w.jpg",
-   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Hogwarts-Legacy-2466200.html",
-   "publisher": "WB Games",
-   "is_aaa": 1,
-   "aaa_reason": "정가 €49.99 · WB Games"
-  },
-  {
    "id": "nintendo_global_70070000025273",
    "platform": "nintendo",
    "region": "global",
@@ -1139,23 +901,6 @@
    "publisher": "WB Games",
    "is_aaa": 1,
    "aaa_reason": "정가 €84.99 · WB Games"
-  },
-  {
-   "id": "nintendo_global_70070000032076",
-   "platform": "nintendo",
-   "region": "global",
-   "title": "FINAL FANTASY VII REBIRTH",
-   "discount_pct": 85,
-   "sale_price": 7.49,
-   "regular_price": 49.99,
-   "currency": "EUR",
-   "sale_price_fmt": "€7.49",
-   "regular_price_fmt": "€49.99",
-   "image_url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/finalfantasyviirebirth/1x1_FinalFantasyVIIRebirth_image500w.jpg",
-   "store_url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/FINAL-FANTASY-VII-REBIRTH-3016562.html",
-   "publisher": "SQUARE ENIX",
-   "is_aaa": 1,
-   "aaa_reason": "정가 €49.99 · SQUARE ENIX"
   },
   {
    "id": "nintendo_global_70070000041503",
@@ -1224,6 +969,23 @@
    "publisher": "KOEI TECMO GAMES",
    "is_aaa": 1,
    "aaa_reason": "정가 ₩64,800 · KOEI TECMO GAMES"
+  },
+  {
+   "id": "nintendo_kr_70010000021368",
+   "platform": "nintendo",
+   "region": "kr",
+   "title": "목장이야기 다시 만난 미네랄 타운의 친구들",
+   "discount_pct": 80,
+   "sale_price": 11960.0,
+   "regular_price": 59800.0,
+   "currency": "KRW",
+   "sale_price_fmt": "₩11,960",
+   "regular_price_fmt": "₩59,800",
+   "image_url": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/f/i/file_128.jpg",
+   "store_url": "https://store.nintendo.co.kr/70010000021368",
+   "publisher": "SEGA",
+   "is_aaa": 1,
+   "aaa_reason": "정가 ₩59,800 · SEGA"
   },
   {
    "id": "nintendo_kr_70010000022319",
@@ -1396,6 +1158,23 @@
    "aaa_reason": "정가 ₩59,000 · EA"
   },
   {
+   "id": "nintendo_kr_70010000049706",
+   "platform": "nintendo",
+   "region": "kr",
+   "title": "Two Point Campus",
+   "discount_pct": 80,
+   "sale_price": 7600.0,
+   "regular_price": 38000.0,
+   "currency": "KRW",
+   "sale_price_fmt": "₩7,600",
+   "regular_price_fmt": "₩38,000",
+   "image_url": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/t/p/tpc_noe_first_preview_eshopbanner_1920x1080.jpg",
+   "store_url": "https://store.nintendo.co.kr/70010000049706",
+   "publisher": "SEGA",
+   "is_aaa": 1,
+   "aaa_reason": "정가 ₩38,000 · SEGA"
+  },
+  {
    "id": "nintendo_kr_70010000050974",
    "platform": "nintendo",
    "region": "kr",
@@ -1496,6 +1275,40 @@
    "publisher": "KOEI TECMO GAMES",
    "is_aaa": 1,
    "aaa_reason": "정가 ₩59,800 · KOEI TECMO GAMES"
+  },
+  {
+   "id": "nintendo_kr_70010000100833",
+   "platform": "nintendo",
+   "region": "kr",
+   "title": "FINAL FANTASY VII REMAKE INTERGRADE",
+   "discount_pct": 82,
+   "sale_price": 8960.0,
+   "regular_price": 49800.0,
+   "currency": "KRW",
+   "sale_price_fmt": "₩8,960",
+   "regular_price_fmt": "₩49,800",
+   "image_url": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/3/833214b25828c4b093c4abde2564f399991438c9498594b3d88f3fc54dad4d75.jpg",
+   "store_url": "https://store.nintendo.co.kr/70010000100833",
+   "publisher": "Square Enix",
+   "is_aaa": 1,
+   "aaa_reason": "정가 ₩49,800 · Square Enix"
+  },
+  {
+   "id": "nintendo_kr_70010000112486",
+   "platform": "nintendo",
+   "region": "kr",
+   "title": "FINAL FANTASY VII REBIRTH",
+   "discount_pct": 85,
+   "sale_price": 9420.0,
+   "regular_price": 62800.0,
+   "currency": "KRW",
+   "sale_price_fmt": "₩9,420",
+   "regular_price_fmt": "₩62,800",
+   "image_url": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/9/9/99d3f9086b7b97984916c93456752d6981d56dcab942421cf71cd45836a62b72.jpg",
+   "store_url": "https://store.nintendo.co.kr/70010000112486",
+   "publisher": "Square Enix",
+   "is_aaa": 1,
+   "aaa_reason": "정가 ₩62,800 · Square Enix"
   },
   {
    "id": "psn_kr_1013306",
@@ -3911,7 +3724,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
    "rating": 72,
-   "rating_count": 59293,
+   "rating_count": 59319,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -3931,7 +3744,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀",
    "rating": 84,
-   "rating_count": 27993,
+   "rating_count": 28006,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -3951,7 +3764,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀",
    "rating": 92,
-   "rating_count": 5471,
+   "rating_count": 5482,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -3971,7 +3784,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
    "rating": 89,
-   "rating_count": 33822,
+   "rating_count": 33840,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -3991,7 +3804,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
    "rating": 68,
-   "rating_count": 16062,
+   "rating_count": 16082,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4011,7 +3824,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀",
    "rating": 83,
-   "rating_count": 79006,
+   "rating_count": 79042,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4031,7 +3844,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 $69.99 · 풀프라이스 타이틀",
    "rating": 71,
-   "rating_count": 8624,
+   "rating_count": 8639,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4051,7 +3864,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
    "rating": 85,
-   "rating_count": 108717,
+   "rating_count": 108730,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4071,7 +3884,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀",
    "rating": 77,
-   "rating_count": 15048,
+   "rating_count": 15080,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4091,7 +3904,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
    "rating": 83,
-   "rating_count": 12092,
+   "rating_count": 12101,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4111,7 +3924,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀",
    "rating": 78,
-   "rating_count": 14393,
+   "rating_count": 14400,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4131,7 +3944,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
    "rating": 81,
-   "rating_count": 60706,
+   "rating_count": 60707,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4151,7 +3964,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 $84.98 · 풀프라이스 타이틀",
    "rating": 95,
-   "rating_count": 84378,
+   "rating_count": 84384,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4171,7 +3984,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
    "rating": 77,
-   "rating_count": 70585,
+   "rating_count": 70618,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4191,7 +4004,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
    "rating": 78,
-   "rating_count": 18174,
+   "rating_count": 18188,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4211,7 +4024,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
    "rating": 77,
-   "rating_count": 14843,
+   "rating_count": 14859,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4231,7 +4044,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀",
    "rating": 76,
-   "rating_count": 3496,
+   "rating_count": 3513,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4251,7 +4064,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
    "rating": 89,
-   "rating_count": 61039,
+   "rating_count": 61051,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4271,7 +4084,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 $49.99 · 풀프라이스 타이틀",
    "rating": 92,
-   "rating_count": 18138,
+   "rating_count": 18142,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4291,7 +4104,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 $59.99 · 풀프라이스 타이틀",
    "rating": 91,
-   "rating_count": 146457,
+   "rating_count": 146506,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4311,7 +4124,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩60,000 · 풀프라이스 타이틀",
    "rating": 72,
-   "rating_count": 59293,
+   "rating_count": 59319,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4331,7 +4144,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩53,000 · 풀프라이스 타이틀",
    "rating": 84,
-   "rating_count": 27993,
+   "rating_count": 28006,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4351,7 +4164,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩54,800 · 풀프라이스 타이틀",
    "rating": 92,
-   "rating_count": 5471,
+   "rating_count": 5482,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4371,7 +4184,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩49,800 · 풀프라이스 타이틀",
    "rating": 87,
-   "rating_count": 35682,
+   "rating_count": 35686,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4391,7 +4204,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩49,800 · 풀프라이스 타이틀",
    "rating": 86,
-   "rating_count": 23128,
+   "rating_count": 23155,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4411,7 +4224,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩37,500 · AAA 인증",
    "rating": 82,
-   "rating_count": 1798,
+   "rating_count": 1807,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4431,7 +4244,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩66,000 · 풀프라이스 타이틀",
    "rating": 89,
-   "rating_count": 33822,
+   "rating_count": 33840,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4451,7 +4264,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩79,800 · 풀프라이스 타이틀",
    "rating": 89,
-   "rating_count": 1229,
+   "rating_count": 1230,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4471,7 +4284,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩65,000 · 풀프라이스 타이틀",
    "rating": 68,
-   "rating_count": 16062,
+   "rating_count": 16082,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4491,7 +4304,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩55,000 · 풀프라이스 타이틀",
    "rating": 83,
-   "rating_count": 79006,
+   "rating_count": 79042,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4511,7 +4324,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩79,000 · AAA 인증",
    "rating": 71,
-   "rating_count": 8624,
+   "rating_count": 8639,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4531,7 +4344,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩65,000 · 풀프라이스 타이틀",
    "rating": 85,
-   "rating_count": 108717,
+   "rating_count": 108730,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4551,7 +4364,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩62,800 · 풀프라이스 타이틀",
    "rating": 77,
-   "rating_count": 15048,
+   "rating_count": 15080,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4571,7 +4384,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩67,800 · 풀프라이스 타이틀",
    "rating": 83,
-   "rating_count": 12092,
+   "rating_count": 12101,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4591,7 +4404,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩53,000 · AAA 인증",
    "rating": 78,
-   "rating_count": 14393,
+   "rating_count": 14400,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4611,27 +4424,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩64,900 · AAA 인증",
    "rating": 81,
-   "rating_count": 60706,
-   "rating_source": "스팀 유저 평가"
-  },
-  {
-   "id": "steam_kr_4045750",
-   "platform": "steam",
-   "region": "kr",
-   "title": "Out of the Park Baseball 27",
-   "discount_pct": 80,
-   "sale_price": 10600.0,
-   "regular_price": 53000.0,
-   "currency": "KRW",
-   "sale_price_fmt": "₩ 10,600",
-   "regular_price_fmt": "₩ 53,000",
-   "image_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4045750/header.jpg",
-   "store_url": "https://store.steampowered.com/app/4045750/",
-   "publisher": "",
-   "is_aaa": 1,
-   "aaa_reason": "정가 ₩53,000 · 풀프라이스 타이틀",
-   "rating": 82,
-   "rating_count": 638,
+   "rating_count": 60707,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4651,7 +4444,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩97,000 · 풀프라이스 타이틀",
    "rating": 95,
-   "rating_count": 84378,
+   "rating_count": 84384,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4671,7 +4464,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩66,000 · 풀프라이스 타이틀",
    "rating": 77,
-   "rating_count": 70585,
+   "rating_count": 70618,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4691,14 +4484,14 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩67,000 · AAA 인증",
    "rating": 78,
-   "rating_count": 18174,
+   "rating_count": 18188,
    "rating_source": "스팀 유저 평가"
   },
   {
    "id": "steam_kr_668580",
    "platform": "steam",
    "region": "kr",
-   "title": "Atomic Heart",
+   "title": "아토믹 하트",
    "discount_pct": 80,
    "sale_price": 13960.0,
    "regular_price": 69800.0,
@@ -4709,9 +4502,9 @@
    "store_url": "https://store.steampowered.com/app/668580/",
    "publisher": "",
    "is_aaa": 1,
-   "aaa_reason": "정가 ₩69,800 · AAA 인증",
+   "aaa_reason": "정가 ₩69,800 · 풀프라이스 타이틀",
    "rating": 77,
-   "rating_count": 14843,
+   "rating_count": 14859,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4731,7 +4524,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩53,000 · AAA 인증",
    "rating": 76,
-   "rating_count": 3496,
+   "rating_count": 3513,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4751,7 +4544,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩65,000 · 풀프라이스 타이틀",
    "rating": 89,
-   "rating_count": 61039,
+   "rating_count": 61051,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4771,7 +4564,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩49,800 · 풀프라이스 타이틀",
    "rating": 96,
-   "rating_count": 62022,
+   "rating_count": 62051,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4791,7 +4584,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩49,800 · 풀프라이스 타이틀",
    "rating": 92,
-   "rating_count": 18138,
+   "rating_count": 18142,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4811,7 +4604,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩79,800 · 풀프라이스 타이틀",
    "rating": 91,
-   "rating_count": 146457,
+   "rating_count": 146506,
    "rating_source": "스팀 유저 평가"
   },
   {
@@ -4831,7 +4624,7 @@
    "is_aaa": 1,
    "aaa_reason": "정가 ₩55,900 · AAA 인증",
    "rating": 91,
-   "rating_count": 9632,
+   "rating_count": 9645,
    "rating_source": "스팀 유저 평가"
   }
  ]
